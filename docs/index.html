@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fertilizantes no Brasil: mapas e dados abertos</title>
 <meta name="description" content="Mapas e séries sobre fertilizantes no Brasil: de onde vem, por que porto entra e onde se usa. Dados abertos de 1961 a 2026 (FAOSTAT, ANDA, IBGE, Comex Stat, Banco Mundial e BCB).">
+<script>
+/* tema antes do primeiro desenho, para a página não piscar: a escolha guardada ou, sem ela, o tema do sistema */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("fertilizantes-tema"); } catch (e) { /* armazenamento bloqueado */ }
+  if (t !== "claro" && t !== "escuro") t = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+  document.documentElement.setAttribute("data-tema", t);
+})();
+</script>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="preload" href="dados/br_anual_fluxos_importacao.csv" as="fetch" crossorigin>
 </head>
@@ -23,6 +32,10 @@
         <a href="#sobre">Sobre os dados</a>
         <a id="link-repo" href="#" hidden>GitHub</a>
       </nav>
+      <div class="tema" id="tema" hidden><span class="ctl-rot">Tema</span><div class="seg" role="group" aria-label="Tema da página">
+        <button type="button" data-tema-op="claro" aria-pressed="false">Claro</button>
+        <button type="button" data-tema-op="escuro" aria-pressed="false">Escuro</button>
+      </div></div>
     </div>
     <div class="formula">
       <div class="formula-num" id="formula-num" aria-live="off"></div>

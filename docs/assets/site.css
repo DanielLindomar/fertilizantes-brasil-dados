@@ -24,29 +24,28 @@
   --sombra: 0 4px 18px rgba(16, 35, 45, 0.18);
   --titulo: Bahnschrift, "DIN Condensed", "DIN Alternate", "Roboto Condensed", "Arial Narrow", "Segoe UI", sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --plano: #0b1a22;
-    --superficie: #10232d;
-    --tinta: #e6eef1;
-    --tinta-2: #9db1bb;
-    --apagado: #8ba0ab;
-    --grade: #1d3541;
-    --eixo: #3b5462;
-    --borda: #29424f;
-    --realce: #182f3b;
-    --link: #8db8f5;
-    --terra: #29424f;
-    --terra-origem: #3c5866;
-    --outros: #71848e;
-    --n: #236dd9; --p: #c67f1e; --k: #c92973; --c: #22b2a6;
-    --m2: #22b2a6; --m3: #9b7cf0;
-    --r1: #29452f; --r2: #31623d; --r3: #3b834e; --r4: #4ba964; --r5: #76cf8a; --r6: #b4efbf;
-    --semdado: #2a3f4a;
-    --antes: #3b834e; --depois: #76cf8a;
-    --sombra: 0 4px 18px rgba(0, 0, 0, 0.5);
-  }
+/* o atributo data-tema é posto no <head> do index.html e trocado pelo seletor (base.js) */
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --plano: #0b1a22;
+  --superficie: #10232d;
+  --tinta: #e6eef1;
+  --tinta-2: #9db1bb;
+  --apagado: #8ba0ab;
+  --grade: #1d3541;
+  --eixo: #3b5462;
+  --borda: #29424f;
+  --realce: #182f3b;
+  --link: #8db8f5;
+  --terra: #29424f;
+  --terra-origem: #3c5866;
+  --outros: #71848e;
+  --n: #236dd9; --p: #c67f1e; --k: #c92973; --c: #22b2a6;
+  --m2: #22b2a6; --m3: #9b7cf0;
+  --r1: #29452f; --r2: #31623d; --r3: #3b834e; --r4: #4ba964; --r5: #76cf8a; --r6: #b4efbf;
+  --semdado: #2a3f4a;
+  --antes: #3b834e; --depois: #76cf8a;
+  --sombra: 0 4px 18px rgba(0, 0, 0, 0.5);
 }
 
 * { box-sizing: border-box; }
@@ -69,6 +68,9 @@ code { font: 0.9em ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-
 .lead { max-width: 58ch; margin-top: 16px; font-size: 17px; color: var(--tinta-2); }
 .nav { display: flex; flex-wrap: wrap; gap: 2px 22px; margin-top: 18px; font-size: 15px; }
 .nav a { color: var(--tinta); padding: 5px 0; text-decoration-color: var(--eixo); }
+.tema { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.tema .seg { background: var(--grade); }
+.tema .seg button:hover:not([aria-pressed="true"]) { background: var(--superficie); }
 .formula { align-self: end; }
 .formula-num { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 18px; font-family: var(--titulo); font-stretch: 75%; font-weight: 700; }
 .formula-num b { font-size: clamp(64px, 11vw, 116px); line-height: 0.86; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 1.1em; }

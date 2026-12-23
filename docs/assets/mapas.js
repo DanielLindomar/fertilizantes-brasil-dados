@@ -453,7 +453,7 @@
     });
     tela.addEventListener("pointerleave", esconderDica);
     tela.addEventListener("click", (ev) => { if (m.arrastou) return; const o = achar(ev); if (o && censo[o.c]) { st.mun = st.mun === o.c ? null : o.c; atualizar(); } });
-    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => m.redesenhar());
+    addEventListener("tema", () => m.redesenhar());
     mun.mapa = m;
     mun.nomes = Object.entries(censo).map(([c, o]) => ({ c: c, rot: o.nome + " (" + o.uf + ")", b: semAcento(o.nome + " (" + o.uf + ")") })).sort((a, b) => a.b.localeCompare(b.b));
   }

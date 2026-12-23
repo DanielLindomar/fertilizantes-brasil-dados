@@ -383,6 +383,29 @@
   const tamanho = (b) => (b >= 1048576 ? f(b / 1048576, 1) + " MB" : f(Math.max(1, b / 1024)) + " kB");
   const semAcento = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
+  // ------------------------------------------------------------ tema claro ou escuro
+  // Quem não escolhe segue o sistema. Escolher o mesmo tema do sistema apaga a escolha e volta a segui-lo.
+  function iniciarTema() {
+    const CHAVE = "fertilizantes-tema", raiz = document.documentElement, escuro = matchMedia("(prefers-color-scheme: dark)");
+    const doSistema = () => (escuro.matches ? "escuro" : "claro");
+    const caixa = $("#tema"), bs = caixa ? [...caixa.querySelectorAll("[data-tema-op]")] : [];
+    const guardado = () => { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } };
+    function aplicar(t) {
+      raiz.setAttribute("data-tema", t);
+      bs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.temaOp === t)));
+      dispatchEvent(new Event("tema")); // o mapa em canvas precisa se redesenhar
+    }
+    bs.forEach((b) => b.addEventListener("click", () => {
+      const t = b.dataset.temaOp;
+      try { if (t === doSistema()) localStorage.removeItem(CHAVE); else localStorage.setItem(CHAVE, t); } catch (e) { /* vale só nesta visita */ }
+      aplicar(t);
+    }));
+    escuro.addEventListener("change", () => { if (!guardado()) aplicar(doSistema()); });
+    aplicar(raiz.getAttribute("data-tema") || doSistema());
+    if (caixa) caixa.hidden = false;
+  }
+  iniciarTema();
+
   window.FZ = { CFG, $, h, s, f, MES, rotMes, dataBR, NUTR, num, sinal, csv, json, semMovimento, tiques, mostrarDica, esconderDica, caixaDica, legenda, tabelaAlternavel,
     responsivo, falha, teclado, graficoLinhas, graficoHalteres, indicador, tamanho, semAcento };
 })();
