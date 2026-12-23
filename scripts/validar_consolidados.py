@@ -38,6 +38,8 @@ def main():
     ncm = ler("br_mensal_importacao_ncm.csv", dtype={"ncm": str, "grupo_sh4": str})
     ori = ler("br_anual_importacao_origem.csv", dtype=sh)
     ufc = ler("uf_anual_importacao_comex.csv", dtype=sh)
+    por = ler("br_anual_importacao_porto.csv", dtype=sh)
+    flu = ler("br_anual_fluxos_importacao.csv", dtype=sh)
     ids = ler("uf_anual_entregas_nutriente_ids.csv")
     pam = ler("uf_anual_area_culturas_pam.csv")
     cuf = ler("uf_censo_adubacao.csv")
@@ -50,6 +52,7 @@ def main():
         ("nutrientes FAOSTAT", nut, ["ano", "nutriente"]), ("ANDA mensal", anda, ["data"]), ("preços e câmbio", prc, ["data"]),
         ("Comex mensal por grupo", cmx, ["data", "grupo_sh4"]), ("Comex mensal por NCM", ncm, ["data", "ncm"]),
         ("origem das importações", ori, ["ano", "pais", "grupo_sh4"]), ("importação por UF", ufc, ["ano", "uf", "grupo_sh4"]),
+        ("importação por porto", por, ["ano", "ponto_cod", "grupo_sh4"]), ("fluxos", flu, ["ano", "pais", "ponto_cod", "uf", "grupo_sh4"]),
         ("IDS", ids, ["ano", "nivel", "local_cod", "nutriente"]), ("PAM", pam, ["ano", "uf_cod", "cultura"]),
         ("Censo por UF", cuf, ["ano_censo", "uf"]), ("Censo por município", mun, ["ano_censo", "municipio_cod"]),
         ("painel Brasil anual", pba, ["ano"]), ("painel Brasil mensal", pbm, ["data"]), ("painel UF anual", puf, ["ano", "uf"]),
@@ -67,6 +70,16 @@ def main():
     for nome, df in [("origem", ori[ori.nomenclatura == "NCM"]), ("UF", ufc)]:
         s = df[df.grupo_sh4 == "31"].groupby("ano").importacao_t.sum()
         teste(f"Comex: soma por {nome} = total nacional", np.allclose(s, b.reindex(s.index)))
+    s = por[por.grupo_sh4 == "31"].groupby("ano").importacao_t.sum()
+    teste("Comex: soma por porto = total nacional", np.allclose(s, b.reindex(s.index)))
+    s = flu.groupby(["ano", "pais"]).importacao_t.sum()
+    r = ori[(ori.grupo_sh4 == "31") & (ori.nomenclatura == "NCM")].set_index(["ano", "pais"]).importacao_t
+    teste("Comex: fluxos somados por país = origem das importações", np.allclose(s.reindex(r.index).fillna(0), r, atol=0.01))
+    s = flu.groupby(["ano", "uf"]).importacao_t.sum()
+    r = ufc[ufc.grupo_sh4 == "31"].set_index(["ano", "uf"]).importacao_t
+    teste("Comex: fluxos somados por UF = importação por UF", np.allclose(s.reindex(r.index).fillna(0), r, atol=0.01))
+    s = por[(por.grupo_sh4 == "31") & (por.tipo == "outros")].importacao_t.sum() / por[por.grupo_sh4 == "31"].importacao_t.sum()
+    teste("Portos: menos de 0,1% do peso sem ponto de entrada definido", s < 0.001, f"{s * 100:.4f}%")
     p = ori[ori.grupo_sh4 == "31"].groupby("ano").participacao_pct.sum()
     teste("Comex: participações dos países somam 100%", np.allclose(p, 100, atol=0.05))
     t = ids[(ids.nutriente == "Total") & ids.entregas_t.notna()]
@@ -115,6 +128,10 @@ def main():
     print(f"  Comex Stat {cheio}: importação do capítulo 31 {c.importacao_t.sum() / 1e6:.2f} Mt; US$ {c.importacao_fob_usd.sum() / 1e9:.2f} bi FOB")
     top = ori[(ori.ano == cheio) & (ori.grupo_sh4 == "31")].head(3)
     print("  Origens em " + str(cheio) + ": " + "; ".join(f"{r.pais} {r.participacao_pct:.1f}%" for r in top.itertuples()))
+
+    an = por[(por.ano == cheio) & (por.grupo_sh4 == "31") & (por.arco_norte == 1)].importacao_t.sum()
+    pg = por[(por.ano == cheio) & (por.grupo_sh4 == "31") & (por.ponto_cod == "paranagua")].importacao_t.sum()
+    print(f"  Portos em {cheio}: Arco Norte {an / 1e6:.2f} Mt; Paranaguá {pg / 1e6:.2f} Mt (Conab, 2025: 13,36 e 10,89)")
 
     print(f"\n{'TUDO CERTO' if not FALHAS else str(len(FALHAS)) + ' FALHA(S): ' + '; '.join(FALHAS)}")
     return 1 if FALHAS else 0

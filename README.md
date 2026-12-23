@@ -2,9 +2,9 @@
 
 Bases abertas mapeadas no catálogo do projeto (`Mapeamento_dados_uso_fertilizantes.xlsx`, mantido fora deste repositório), baixadas com o script `scripts/baixar_bases.py`.
 
-Site com gráficos e downloads: <https://daniellindomar.github.io/fertilizantes-brasil-dados/>
+Site com mapas, gráficos e downloads: <https://daniellindomar.github.io/fertilizantes-brasil-dados/>
 
-Primeira versão: **19/11/2026**.
+Primeira versão: **19/11/2026**. Versão atual: **23/12/2026**.
 
 ## Estrutura
 
@@ -15,7 +15,9 @@ dados/
 ├── scripts/
 │   ├── baixar_bases.py            baixa tudo de novo numa pasta datada
 │   ├── consolidar.py              gera as séries consolidadas e os dados do site
-│   └── validar_consolidados.py    confere chaves únicas e somas que precisam fechar
+│   ├── validar_consolidados.py    confere chaves únicas e somas que precisam fechar
+│   ├── gerar_mapas.py             projeta e simplifica as malhas usadas nos mapas do site
+│   └── aux_*.csv                  coordenadas de países e portos; correspondência entre URF e porto
 ├── brutos/<fonte>/<AAAA-MM-DD>/     como veio da fonte (APIs convertidas de JSON para CSV, sem alterar valores)
 ├── tratados/<fonte>/<AAAA-MM-DD>/   recortes derivados para uso direto (ex.: só Brasil)
 ├── consolidados/                    séries prontas para análise (ver consolidados/README.md)
@@ -26,7 +28,7 @@ Cada execução cria uma pasta nova com a data do dia; versões anteriores não 
 
 ## Séries consolidadas
 
-A pasta `consolidados/` traz 17 arquivos prontos para análise, com dicionário de colunas (`DICIONARIO.csv`): séries anuais e mensais do Brasil, tabelas por UF e por município e três painéis integrados (Brasil anual, Brasil mensal e UF anual). As decisões de consolidação estão em `consolidados/README.md`.
+A pasta `consolidados/` traz 19 arquivos prontos para análise, com dicionário de colunas (`DICIONARIO.csv`): séries anuais e mensais do Brasil, importação por porto de entrada, tabelas por UF e por município e três painéis integrados (Brasil anual, Brasil mensal e UF anual). As decisões de consolidação estão em `consolidados/README.md`.
 
 Para refazer depois de baixar uma versão nova:
 
@@ -35,37 +37,44 @@ python scripts/consolidar.py
 python scripts/validar_consolidados.py
 ```
 
-O site em `docs/` mostra os principais gráficos e permite baixar cada arquivo.
+O site em `docs/` traz um painel de mapas (origem, porto de entrada, estado e município), os principais gráficos e o download de cada arquivo. Ele não usa bibliotecas externas: `base.js` tem as utilidades e os gráficos, `mapas.js` o painel de mapas e `site.js` o conteúdo.
 
-## Conteúdo (versão 2026-11-19)
+## O que mudou em 23/12/2026
 
-São 67 arquivos e cerca de 220 MB. Os IDs remetem ao Catálogo.
+- **Dados novos.** ANDA até setembro de 2026; Comex Stat até novembro; preços do Banco Mundial até novembro; câmbio real do BCB até setembro; balanço de nutrientes da FAOSTAT até 2024. Censos, IDS, PAM e as séries de fertilizantes da FAOSTAT não mudaram na fonte.
+- **Importação por porto.** Duas séries novas: `br_anual_importacao_porto.csv` e `br_anual_fluxos_importacao.csv` (país × porto × UF × posição, 1997 a 2026).
+- **Balanço de nutrientes revisto.** Em 15/12/2026 a FAO publicou o balanço recalculado para todos os anos. A eficiência de uso do nitrogênio em 2023, por exemplo, passou de 73,1% para 62,1%. Não misture as duas versões; a anterior continua em `tratados/faostat/2026-11-19/`.
+- **Ipeadata corrigido.** As séries da ANDA no Ipeadata agora coincidem com os PDFs em todos os meses desde 2013.
+- **Site.** Novo painel de mapas, com filtro por país, porto e estado.
+
+## Conteúdo
+
+São 103 arquivos e cerca de 276 MB, somando as versões de 19/11 e 23/12/2026. A segunda só traz as fontes que mudaram. Os IDs remetem ao Catálogo.
 
 | Pasta | O que tem | Cobertura conferida | IDs |
 |---|---|---|---|
-| `brutos/faostat/` | Arquivos globais da FAOSTAT: RFN, RFB, RA, ESB, EMN e RFM (matriz de comércio) | RFN Brasil 1961–2024; ESB 1961–2023 | A01–A03, E01, E02, G03 |
+| `brutos/faostat/` | Arquivos globais da FAOSTAT: RFN, RFB, RA, ESB, EMN e RFM (matriz de comércio) | RFN Brasil 1961–2024; ESB 1961–2024 | A01–A03, E01, E02, G03 |
 | `tratados/faostat/` | Recortes do Brasil de cada arquivo (RFM: Brasil como declarante ou parceiro) | RFN 1.262 linhas; RFM 106.068 linhas | idem |
-| `brutos/anda/` | Principais Indicadores 2016–2026 (PDF); Macro indicadores de ago/2026 (xlsx); Comentários (release do mês) | dados até ago/2026 | A04, A05, B05 |
+| `brutos/anda/` | Principais Indicadores 2016–2026 (PDF); Macro indicadores de ago. e set./2026 (xlsx); Comentários (release do mês) | dados até set/2026 | A04, A05, B05 |
 | `tratados/anda/` | Tabelas mensais (entregas, produção, importação, exportação) extraídas de cada edição | 11 edições; totais anuais conferem com os PDFs | A04 |
-| `brutos/ipeadata/` | Séries ANDA mensais e anuais e câmbio efetivo real GAC12 (inativo) | ANDA mensal 1998-01 a 2026-08; GAC12 até 2024-12 | A06, G05 |
+| `brutos/ipeadata/` | Séries ANDA mensais e anuais e câmbio efetivo real GAC12 (inativo) | ANDA mensal 1998-01 a 2026-09; GAC12 até 2024-12 | A06, G05 |
 | `brutos/ibge_sidra/` | IDS 768, 769, 770; Censo 2017 (6847, 6849, 6899, 6900); Censo 2006 (833, 1249, 864, 825); PAM 5457; PPM 3939 e 74; LSPA 6588; dicionário de códigos | IDS 2007–2014 por UF; PAM 1974–2025 (Brasil e UFs); Censos com cerca de 5.550 municípios | B01–B03, C01–C07, F01–F03 |
-| `brutos/comex_stat/` | Importação do capítulo 31 e de matérias-primas, exportação do capítulo 31 (NCM × país × UF × mês); histórico NBM 1989–1996; tabelas NCM, NBM, países e UF | 1997-01 a 2026-10; NBM 1989–1996 | B06, G02 |
-| `brutos/bcb_sgs/` | Câmbio real efetivo (11752), câmbio real bilateral (11753), dólar comercial (1, 3696, 3698) | 11752: 1988-01 a 2026-08; dólar diário até 18/11/2026 | G04 |
-| `brutos/banco_mundial/` | Pink Sheet mensal e anual (xlsx) | 1960-01 a 2026-10 | G01 |
-| `tratados/banco_mundial/` | Ureia, DAP, TSP, KCl, rocha fosfática, gás natural, soja e milho, mensal | 1960-01 a 2026-10 | G01 |
+| `brutos/comex_stat/` | Importação do capítulo 31 e de matérias-primas, exportação do capítulo 31 (NCM × país × UF × mês); importação do capítulo 31 por URF de entrada (posição × país × UF × ano); histórico NBM 1989–1996; tabelas NCM, NBM, países e UF | 1997-01 a 2026-11; NBM 1989–1996 | B06, G02 |
+| `brutos/bcb_sgs/` | Câmbio real efetivo (11752), câmbio real bilateral (11753), dólar comercial (1, 3696, 3698) | 11752: 1988-01 a 2026-09; dólar diário até 23/12/2026 | G04 |
+| `brutos/banco_mundial/` | Pink Sheet mensal e anual (xlsx) | 1960-01 a 2026-11 | G01 |
+| `tratados/banco_mundial/` | Ureia, DAP, TSP, KCl, rocha fosfática, gás natural, soja e milho, mensal | 1960-01 a 2026-11 | G01 |
+| `brutos/malhas/` | Malha municipal do IBGE (2022, qualidade intermediária) e países do Natural Earth (1:110 milhões), usados nos mapas do site | 5.570 municípios; 177 países e territórios | — |
 | `brutos/ibge_anuario/`, `infra_sa/`, `pnf_2050/`, `seeg/` | PDFs: AEB 4.1.2.10 e 4.1.2.11; Boletim ONTL (fev/2026); PNF 2050; nota metodológica do SEEG 13 | — | A08, B04, A09, E03 |
 
 ### Cuidados ao usar
 
-- **Originais da ANDA fora do GitHub.** Os 13 arquivos de `brutos/anda/` (PDFs, planilha e release) constam do manifesto com SHA-256, mas não são publicados no repositório do GitHub por não trazerem licença aberta explícita. O script os baixa de novo, exceto os "Comentários" de meses passados, que o site da ANDA não mantém. As tabelas extraídas estão em `tratados/anda/`.
+- **Originais da ANDA fora do GitHub.** Os arquivos de `brutos/anda/` (PDFs, planilha e release) constam do manifesto com SHA-256, mas não são publicados no repositório do GitHub por não trazerem licença aberta explícita. O script os baixa de novo, exceto os "Comentários" de meses passados, que o site da ANDA não mantém. As tabelas extraídas estão em `tratados/anda/`.
 
 - **SIDRA, chave territorial.** Use `nivel_cod` + `local_cod`. Nas tabelas 769 e 770, o código 1 é o Brasil no nível 1 e a região Norte no nível 2.
 - **Comex Stat, histórico NBM.** A API devolve a descrição da mercadoria sem o código NBM; para casar, use `comex_tabela_nbm_fertilizantes.csv`. Há 135 linhas com peso vazio na própria API.
-- **ANDA, Comentários.** O release mensal traz as entregas acumuladas no ano pelas principais UFs. Exemplo de jan–ago/2026: MT 6,77 Mt (24,8%), PR 3,07, GO 2,90, SP 2,79, RS 2,24, MG 2,07 e BA 1,96 Mt. O site só mantém o mês corrente, então **rodar o script todo mês** vai acumulando essa série. O mesmo release avisa que parte da produção nacional de 2026 (ureia e KCl) não foi captada.
-- **Versões que não batem.**
-  - As entregas de 2021 somam 45.855.071 t nos PDFs da ANDA e 45.931.405 t no Ipeadata.
-  - A exportação de 2025 é de 635.304 t na ANDA e 608.219 t no Ipeadata.
-  - Para os meses recentes, prefira as tabelas extraídas dos PDFs (`tratados/anda/`).
+- **ANDA, Comentários.** O release mensal traz as entregas acumuladas no ano pelas principais UFs. Exemplo de jan–set/2026: MT 7,56 Mt (23,8%), PR 3,52, GO 3,37, SP 3,23, RS 2,87, MG 2,61 e BA 2,27 Mt. O site só mantém o mês corrente, então **rodar o script todo mês** vai acumulando essa série. O mesmo release avisa que parte da produção nacional de 2026 (ureia e KCl) não foi captada.
+- **Ipeadata de novembro de 2026.** A versão de 19/11/2026 das séries da ANDA divergia dos PDFs em dezenas de meses (entregas de 2021: 45.931.405 t contra 45.855.071 t). A de 23/12/2026 coincide. Quem usou a primeira deve trocar.
+- **Porto de entrada.** O Comex Stat informa a URF, a unidade da Receita Federal que desembaraçou a carga, e não o berço em que o navio atracou. `scripts/aux_urf.csv` agrupa as 121 URF em 46 pontos; as coordenadas de `aux_portos.csv` são aproximadas e servem só para o mapa. O Arco Norte segue a definição da Conab, portos acima do paralelo 16° S. Em 2025 a soma dá 13,48 Mt, contra 13,36 Mt publicados pela Conab.
 - **Pink Sheet, mudanças de cotação.** O KCl passa a ser CFR Brasil em jan/2020. A ureia passa a ser FOB Oriente Médio em mar/2022.
 
 ## Convenções dos CSV
@@ -78,19 +87,21 @@ São 67 arquivos e cerca de 220 MB. Os IDs remetem ao Catálogo.
 
 ## Como atualizar
 
-Requer Python 3.9 ou mais recente, com `pdfplumber` e `openpyxl` instalados. A consolidação usa também `pandas`.
+Requer Python 3.9 ou mais recente, com `pdfplumber` e `openpyxl` instalados. A consolidação usa também `pandas`; os mapas, `shapely` e `pyproj`.
 
 ```bash
-python dados/scripts/baixar_bases.py
+python scripts/baixar_bases.py --so-novos
 ```
+
+Com `--so-novos`, FAOSTAT e SIDRA só baixam as tabelas que a fonte atualizou desde a última versão; o consolidador busca cada arquivo na pasta mais recente que o contém. Sem a opção, baixa tudo de novo.
 
 Para baixar só algumas fontes:
 
 ```bash
-python dados/scripts/baixar_bases.py --fontes sidra,comex,bcb
+python scripts/baixar_bases.py --fontes sidra,comex,bcb
 ```
 
-As fontes disponíveis são `faostat`, `anda`, `ipeadata`, `sidra`, `comex`, `bcb`, `bancomundial` e `documentos`. O manifesto é atualizado a cada fonte concluída.
+As fontes disponíveis são `faostat`, `anda`, `ipeadata`, `sidra`, `comex`, `comex_portos`, `bcb`, `bancomundial`, `documentos` e `malhas`. O manifesto é atualizado a cada fonte concluída. `gerar_mapas.py` só precisa rodar de novo se as malhas ou os arquivos `aux_*.csv` mudarem.
 
 ## O que não foi baixado
 
@@ -108,7 +119,7 @@ As fontes disponíveis são `faostat`, `anda`, `ipeadata`, `sidra`, `comex`, `bc
 
 ## Como citar
 
-DANIEL, L. P. **Fertilizantes no Brasil: repositório de dados**. Versão 2026-11-19. [S. l.]: GitHub, 2026. Disponível em: https://github.com/DanielLindomar/fertilizantes-brasil-dados. Acesso em: dia mês ano.
+DANIEL, L. P. **Fertilizantes no Brasil: repositório de dados**. Versão 2026-12-23. [S. l.]: GitHub, 2026. Disponível em: https://github.com/DanielLindomar/fertilizantes-brasil-dados. Acesso em: dia mês ano.
 
 Cite também a fonte original de cada série, indicada na coluna `fonte` de `consolidados/DICIONARIO.csv`. O arquivo `CITATION.cff` traz a mesma referência em formato legível por máquina (botão "Cite this repository" no GitHub).
 

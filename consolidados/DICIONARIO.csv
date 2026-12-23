@@ -109,7 +109,7 @@ br_anual_importacao_origem.csv,grupo,Nome do grupo de fertilizantes,,classifica�
 br_anual_importacao_origem.csv,importacao_t,"Importação, peso líquido",t de produto,Comex Stat (MDIC/Secex)
 br_anual_importacao_origem.csv,importacao_fob_usd,"Importação, valor FOB",US$,Comex Stat (MDIC/Secex)
 br_anual_importacao_origem.csv,participacao_pct,Participação do país no peso importado do grupo naquele ano,%,cálculo próprio
-br_anual_importacao_origem.csv,ano_parcial,"1 quando o ano não está completo na fonte (hoje: 2026, até o mês 10)",0/1,
+br_anual_importacao_origem.csv,ano_parcial,"1 quando o ano não está completo na fonte (hoje: 2026, até o mês 11)",0/1,
 br_anual_importacao_origem.csv,nomenclatura,NBM (1989-1996) ou NCM (1997 em diante),,Comex Stat (MDIC/Secex)
 uf_anual_importacao_comex.csv,ano,Ano civil,ano,Comex Stat (MDIC/Secex)
 uf_anual_importacao_comex.csv,uf_cod,Código IBGE da UF,,IBGE
@@ -121,7 +121,28 @@ uf_anual_importacao_comex.csv,grupo,Nome do grupo de fertilizantes,,classificaç
 uf_anual_importacao_comex.csv,importacao_t,"Importação, peso líquido, por UF do produto (destino declarado, não a UF de aplicação)",t de produto,Comex Stat (MDIC/Secex)
 uf_anual_importacao_comex.csv,importacao_fob_usd,"Importação, valor FOB",US$,Comex Stat (MDIC/Secex)
 uf_anual_importacao_comex.csv,importacao_cif_usd,"Importação, valor CIF",US$,Comex Stat (MDIC/Secex)
-uf_anual_importacao_comex.csv,ano_parcial,"1 quando o ano não está completo na fonte (hoje: 2026, até o mês 10)",0/1,
+uf_anual_importacao_comex.csv,ano_parcial,"1 quando o ano não está completo na fonte (hoje: 2026, até o mês 11)",0/1,
+br_anual_fluxos_importacao.csv,ano,Ano civil,ano,Comex Stat (MDIC/Secex)
+br_anual_fluxos_importacao.csv,pais,País de origem,,Comex Stat (MDIC/Secex)
+br_anual_fluxos_importacao.csv,ponto_cod,Porto ou fronteira de entrada (nome e coordenadas em br_anual_importacao_porto.csv),,classificação própria das URF
+br_anual_fluxos_importacao.csv,uf,"UF do produto (destino declarado, não a UF de aplicação)",,Comex Stat (MDIC/Secex)
+br_anual_fluxos_importacao.csv,grupo_sh4,Posição do Sistema Harmonizado (3101 a 3105),,Comex Stat (MDIC/Secex)
+br_anual_fluxos_importacao.csv,importacao_t,"Importação, peso líquido",t de produto,Comex Stat (MDIC/Secex)
+br_anual_fluxos_importacao.csv,importacao_fob_usd,"Importação, valor FOB",US$,Comex Stat (MDIC/Secex)
+br_anual_importacao_porto.csv,ano,Ano civil,ano,Comex Stat (MDIC/Secex)
+br_anual_importacao_porto.csv,ponto_cod,Código do ponto de entrada,,classificação própria
+br_anual_importacao_porto.csv,ponto,Porto ou fronteira de entrada: reúne as URF do mesmo lugar (tabela em scripts/aux_urf.csv),,classificação própria das URF
+br_anual_importacao_porto.csv,uf,UF do ponto de entrada,,IBGE
+br_anual_importacao_porto.csv,tipo,"porto, fronteira ou outros (aeroportos e alfândegas do interior)",,classificação própria
+br_anual_importacao_porto.csv,arco_norte,"1 para portos ao norte do paralelo 16° S, critério usado pela Conab",0/1,classificação própria
+br_anual_importacao_porto.csv,latitude,Latitude aproximada,graus,elaboração própria
+br_anual_importacao_porto.csv,longitude,Longitude aproximada,graus,elaboração própria
+br_anual_importacao_porto.csv,grupo_sh4,Posição do Sistema Harmonizado (3101 a 3105) ou 31 para o capítulo inteiro,,Comex Stat (MDIC/Secex)
+br_anual_importacao_porto.csv,grupo,Nome do grupo de fertilizantes,,classificação própria
+br_anual_importacao_porto.csv,importacao_t,"Importação desembaraçada no ponto, peso líquido",t de produto,Comex Stat (MDIC/Secex)
+br_anual_importacao_porto.csv,importacao_fob_usd,"Importação, valor FOB",US$,Comex Stat (MDIC/Secex)
+br_anual_importacao_porto.csv,participacao_pct,Parcela do ponto no peso importado do grupo no ano,%,cálculo próprio
+br_anual_importacao_porto.csv,ano_parcial,"1 quando o ano não está completo na fonte (hoje: 2026, até o mês 11)",0/1,
 uf_anual_entregas_nutriente_ids.csv,ano,Ano civil,ano,"IBGE, Indicadores de Desenvolvimento Sustentável"
 uf_anual_entregas_nutriente_ids.csv,nivel,"Nível territorial: BR (Brasil), GR (Grande Região) ou UF",,"IBGE, Indicadores de Desenvolvimento Sustentável"
 uf_anual_entregas_nutriente_ids.csv,local_cod,Código do local no nível (atenção: 1 é Brasil no nível BR e Norte no nível GR),,"IBGE, Indicadores de Desenvolvimento Sustentável"

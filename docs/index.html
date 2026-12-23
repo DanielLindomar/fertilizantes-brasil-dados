@@ -3,86 +3,159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fertilizantes no Brasil: dados abertos</title>
-<meta name="description" content="Uso, produção, comércio exterior e preços de fertilizantes no Brasil, de 1961 a 2026, em séries consolidadas de fontes públicas (FAOSTAT, ANDA, IBGE, Comex Stat, Banco Mundial e BCB).">
+<title>Fertilizantes no Brasil: mapas e dados abertos</title>
+<meta name="description" content="Mapas e séries sobre fertilizantes no Brasil: de onde vem, por que porto entra e onde se usa. Dados abertos de 1961 a 2026 (FAOSTAT, ANDA, IBGE, Comex Stat, Banco Mundial e BCB).">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="preload" href="dados/br_anual_fluxos_importacao.csv" as="fetch" crossorigin>
 </head>
 <body>
 
 <header class="topo">
   <div class="largura">
-    <p class="sobretitulo">Repositório de dados</p>
-    <h1>Fertilizantes no Brasil</h1>
-    <p class="lead">Uso, produção, comércio exterior e preços de fertilizantes, de 1961 a 2026. As séries vêm de sete fontes públicas e estão consolidadas em arquivos prontos para análise, com dicionário de colunas e os originais preservados.</p>
-    <nav class="nav" aria-label="Seções">
-      <a href="#panorama">Panorama</a>
-      <a href="#series">Séries consolidadas</a>
-      <a href="#originais">Arquivos originais</a>
-      <a href="#sobre">Sobre os dados</a>
-      <a id="link-repo" class="externo" href="#" hidden>Repositório no GitHub</a>
-    </nav>
+    <div>
+      <h1>Fertilizantes no Brasil</h1>
+      <p class="lead">De onde vem o adubo, por que porto entra, para que estado vai e quem usa. Mapas e séries de sete fontes públicas, de 1961 a 2026, prontos para explorar e baixar.</p>
+      <nav class="nav" aria-label="Seções">
+        <a href="#mapas">Mapas</a>
+        <a href="#graficos">Gráficos</a>
+        <a href="#series">Baixar séries</a>
+        <a href="#originais">Arquivos originais</a>
+        <a href="#sobre">Sobre os dados</a>
+        <a id="link-repo" href="#" hidden>GitHub</a>
+      </nav>
+    </div>
+    <div class="formula">
+      <div class="formula-num" id="formula-num" aria-live="off"></div>
+      <p class="nota" id="formula-nota">Carregando os dados.</p>
+    </div>
   </div>
 </header>
 
-<main class="largura">
+<main>
 
-<section id="panorama" aria-labelledby="t-panorama">
-  <h2 id="t-panorama">Panorama</h2>
-  <p class="intro">O que os dados mostram, em sete gráficos. Passe o cursor ou use as setas do teclado para ler os valores; cada gráfico tem a tabela correspondente e o arquivo de origem.</p>
-
-  <div class="grupo">
-    <div class="grade destaque">
-      <div class="cartao" id="destaque">
-        <p class="heroi-rotulo" id="heroi-rotulo">Importação de NPK como proporção do uso agrícola</p>
-        <p class="heroi-valor" id="heroi-valor">–</p>
-        <p class="nota" id="heroi-nota">Carregando os dados.</p>
-        <div class="medidores" id="medidores" role="list" aria-label="Dependência de importação por nutriente"></div>
+<section id="mapas" aria-label="Mapas">
+  <div class="largura">
+    <div class="abas" id="m-abas" role="tablist" aria-label="Mapas">
+      <button type="button" role="tab" data-aba="origem" aria-selected="true" aria-controls="m-cena">Origem</button>
+      <button type="button" role="tab" data-aba="porto" aria-selected="false" aria-controls="m-cena" tabindex="-1">Porto de entrada</button>
+      <button type="button" role="tab" data-aba="uf" aria-selected="false" aria-controls="m-cena" tabindex="-1">Estado</button>
+      <button type="button" role="tab" data-aba="mun" aria-selected="false" aria-controls="m-cena" tabindex="-1">Município</button>
+    </div>
+    <div class="controles">
+      <div id="ctl-medida" hidden></div>
+      <div id="ctl-grupo"></div>
+      <div id="ctl-nutri" hidden></div>
+      <div id="ctl-var" hidden></div>
+      <div id="ctl-censo" hidden></div>
+      <div id="ctl-busca" hidden><label class="ctl-rot" for="m-busca">Município</label><input id="m-busca" type="search" list="m-sugestoes" placeholder="Digite o nome" autocomplete="off"><datalist id="m-sugestoes"></datalist></div>
+    </div>
+    <div class="cena" id="m-cena" role="tabpanel">
+      <div class="cena-topo">
+        <h2 id="m-titulo">Carregando o mapa</h2>
+        <div class="chips" id="m-chips"></div>
       </div>
-      <div class="tiles" id="tiles"></div>
+      <div class="cena-mapa">
+        <div class="palco" id="m-palco">
+          <div class="camada" id="m-mundo"></div>
+          <div class="camada" id="m-brasil" hidden></div>
+          <div class="camada" id="m-mun" hidden></div>
+          <div class="zoom">
+            <button type="button" id="m-mais" aria-label="Aproximar" title="Aproximar">+</button>
+            <button type="button" id="m-menos" aria-label="Afastar" title="Afastar">−</button>
+            <button type="button" id="m-inicio" aria-label="Enquadrar o mapa inteiro" title="Enquadrar o mapa inteiro"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+          </div>
+        </div>
+        <div class="lg" id="m-legenda"></div>
+        <div class="rolagem" id="m-tabela" tabindex="0" role="region" aria-label="Tabela do mapa" hidden></div>
+      </div>
+      <div class="tempo" id="m-tempo">
+        <button type="button" class="botao cheio" id="m-play" aria-pressed="false">Reproduzir</button>
+        <div class="trilho" id="m-trilho" role="slider" tabindex="0" aria-label="Ano"></div>
+      </div>
+      <div class="lado">
+        <div id="m-placar"></div>
+        <h3 id="m-rk-tit"></h3>
+        <ol class="ranking" id="m-ranking"></ol>
+        <p class="rk-resto" id="m-rk-resto"></p>
+        <table class="detalhe" id="m-detalhe" hidden></table>
+      </div>
+    </div>
+    <div class="rodape-mapa">
+      <p class="nota" id="m-nota"></p>
+      <div class="acoes">
+        <button type="button" class="botao" id="m-b-tabela" aria-pressed="false">Ver tabela</button>
+        <button type="button" class="botao" id="m-b-baixar">Baixar este recorte (CSV)</button>
+      </div>
+    </div>
+    <div class="atalhos" aria-label="Vistas prontas">
+      <button type="button" data-vista='{"aba":"origem","ano":2025}'><b>China ultrapassa a Rússia</b><span>Em 2025, pela primeira vez, a China foi a maior fornecedora.</span></button>
+      <button type="button" data-vista='{"aba":"origem","grupo":"3104","ano":2020,"pais":"Belarus"}'><b>Belarus sai do potássio</b><span>De 21% do potássio importado em 2020 a quase nada em 2025.</span></button>
+      <button type="button" data-vista='{"aba":"porto","ano":2025}'><b>O adubo sobe para o Norte</b><span>Juntos, os portos acima do paralelo 16° S passam Paranaguá desde 2024.</span></button>
+      <button type="button" data-vista='{"aba":"porto","uf":"MT","ano":2025}'><b>O caminho até Mato Grosso</b><span>Santos é a primeira porta; Santarém já é a segunda.</span></button>
+      <button type="button" data-vista='{"aba":"mun","variavel":"pct_adubou_no_ano","censo":2017}'><b>Quem aduba e quem não aduba</b><span>O Censo de 2017, município por município.</span></button>
     </div>
   </div>
+</section>
+
+<section id="graficos" aria-labelledby="t-graficos" class="largura">
+  <h2 id="t-graficos">O que mudou ao longo do tempo</h2>
+  <p class="intro">Passe o cursor ou use as setas do teclado para ler os valores. Clique num item da legenda para esconder a linha.</p>
+  <div class="tiles" id="tiles"></div>
 
   <div class="grupo">
-    <h3>Uso e dependência externa</h3>
+    <div class="cab-sec"><h3>De onde vem</h3></div>
     <div class="grade duas">
-      <figure class="cartao grafico" id="g-uso">
-        <figcaption>
-          <h3>O uso de fertilizantes cresceu mais de 80 vezes desde 1961</h3>
-          <p class="sub">Uso agrícola por nutriente, em milhões de toneladas · FAOSTAT</p>
-        </figcaption>
-        <div class="legenda"></div>
-        <div class="plot"></div>
-        <div class="rodape-fig"><button class="botao alternar" type="button">Ver tabela</button><a href="dados/br_anual_nutrientes_faostat.csv" download>Baixar CSV</a></div>
-      </figure>
-      <figure class="cartao grafico" id="g-dep">
+      <figure class="quadro grafico inteiro" id="g-dep">
         <figcaption>
           <h3>Nitrogênio e potássio vêm quase todos de fora</h3>
-          <p class="sub">Importação dividida pelo uso agrícola, em % · FAOSTAT</p>
+          <p class="sub">Importação dividida pelo uso agrícola, em %. Passa de 100% quando parte do importado vira estoque. FAOSTAT.</p>
         </figcaption>
         <div class="legenda"></div>
         <div class="plot"></div>
         <div class="rodape-fig"><button class="botao alternar" type="button">Ver tabela</button><a href="dados/br_anual_nutrientes_faostat.csv" download>Baixar CSV</a></div>
       </figure>
+      <figure class="quadro grafico" id="g-forn">
+        <figcaption>
+          <h3>Quem fornece o adubo importado</h3>
+          <p class="sub">Parcela de cada país no peso importado, em %, na mesma escala. Clique num país para abri-lo no mapa. Comex Stat.</p>
+        </figcaption>
+        <div class="plot"><div class="multiplos" id="multiplos"></div></div>
+        <div class="rodape-fig"><button class="botao alternar" type="button">Ver tabela</button><a href="dados/br_anual_importacao_origem.csv" download>Baixar CSV</a></div>
+      </figure>
+      <figure class="quadro grafico" id="g-portos">
+        <figcaption>
+          <h3>Importação pelo Arco Norte, por Paranaguá e por Santos</h3>
+          <p class="sub">Milhões de toneladas de produto por ano. Arco Norte: portos acima do paralelo 16° S, critério da Conab. Comex Stat.</p>
+        </figcaption>
+        <div class="legenda"></div>
+        <div class="plot"></div>
+        <div class="rodape-fig"><button class="botao alternar" type="button">Ver tabela</button><a href="dados/br_anual_importacao_porto.csv" download>Baixar CSV</a></div>
+      </figure>
     </div>
   </div>
 
   <div class="grupo">
-    <h3>Mercado e preços</h3>
+    <div class="cab-sec">
+      <h3>Mercado e preços</h3>
+      <div class="controles" style="padding:0"><div id="periodo"><span class="ctl-rot">Período</span><div class="seg" role="group" aria-label="Período">
+        <button type="button" data-meses="60" aria-pressed="false">5 anos</button><button type="button" data-meses="120" aria-pressed="false">10 anos</button><button type="button" data-meses="0" aria-pressed="true">Tudo</button>
+      </div></div></div>
+    </div>
     <div class="grade duas">
-      <figure class="cartao grafico" id="g-anda">
+      <figure class="quadro grafico" id="g-anda">
         <figcaption>
           <h3>A importação acompanha as entregas; a produção nacional não</h3>
-          <p class="sub">Soma móvel de 12 meses, em milhões de toneladas de produto · ANDA</p>
+          <p class="sub">Soma móvel de 12 meses, em milhões de toneladas de produto. ANDA.</p>
         </figcaption>
         <div class="legenda"></div>
         <div class="plot"></div>
         <p class="nota">Em 2026, parte da produção nacional (ureia e KCl) não foi captada, segundo a própria ANDA.</p>
         <div class="rodape-fig"><button class="botao alternar" type="button">Ver tabela</button><a href="dados/br_mensal_anda.csv" download>Baixar CSV</a></div>
       </figure>
-      <figure class="cartao grafico" id="g-precos">
+      <figure class="quadro grafico" id="g-precos">
         <figcaption>
           <h3>Preços internacionais de ureia, DAP e cloreto de potássio</h3>
-          <p class="sub">Preço mensal, em US$ por tonelada · Banco Mundial, Pink Sheet</p>
+          <p class="sub">Preço mensal, em US$ por tonelada. Banco Mundial, Pink Sheet.</p>
         </figcaption>
         <div class="legenda"></div>
         <div class="plot"></div>
@@ -92,103 +165,104 @@
   </div>
 
   <div class="grupo">
-    <h3>Origem das importações</h3>
-    <div class="grade">
-      <figure class="cartao grafico" id="g-origem">
+    <div class="cab-sec"><h3>Uso na lavoura</h3></div>
+    <div class="grade duas">
+      <figure class="quadro grafico" id="g-uso">
         <figcaption>
-          <h3>Rússia, China e Canadá fornecem mais da metade</h3>
-          <p class="sub">Importação de fertilizantes (capítulo 31 da NCM) por país de origem, em milhões de toneladas de produto · Comex Stat</p>
+          <h3>O uso de fertilizantes cresceu mais de 80 vezes desde 1961</h3>
+          <p class="sub">Uso agrícola por nutriente, em milhões de toneladas. FAOSTAT.</p>
         </figcaption>
         <div class="legenda"></div>
         <div class="plot"></div>
-        <div class="rodape-fig"><button class="botao alternar" type="button">Ver tabela</button><a href="dados/br_anual_importacao_origem.csv" download>Baixar CSV</a></div>
+        <div class="rodape-fig"><button class="botao alternar" type="button">Ver tabela</button><a href="dados/br_anual_nutrientes_faostat.csv" download>Baixar CSV</a></div>
       </figure>
-    </div>
-  </div>
-
-  <div class="grupo">
-    <h3>Unidades da federação</h3>
-    <div class="grade duas">
-      <figure class="cartao grafico" id="g-uf">
+      <figure class="quadro grafico alto" id="g-censo">
         <figcaption>
-          <h3>Importação por UF de destino</h3>
-          <p class="sub" id="g-uf-sub">Capítulo 31, em milhões de toneladas de produto · Comex Stat</p>
-        </figcaption>
-        <div class="plot"></div>
-        <p class="nota">É a UF declarada na importação, não a UF onde o adubo é aplicado.</p>
-        <div class="rodape-fig"><button class="botao alternar" type="button">Ver tabela</button><a href="dados/uf_anual_importacao_comex.csv" download>Baixar CSV</a></div>
-      </figure>
-      <figure class="cartao grafico" id="g-censo">
-        <figcaption>
-          <h3>A adubação avançou em quase todas as UFs entre os Censos</h3>
-          <p class="sub">Estabelecimentos agropecuários que adubaram no ano, em % · IBGE, Censo Agropecuário</p>
+          <h3>A adubação avançou em quase todos os estados entre os Censos</h3>
+          <p class="sub">Estabelecimentos agropecuários que adubaram no ano, em %. IBGE, Censo Agropecuário.</p>
         </figcaption>
         <div class="legenda"></div>
         <div class="plot"></div>
         <div class="rodape-fig"><button class="botao alternar" type="button">Ver tabela</button><a href="dados/uf_censo_adubacao.csv" download>Baixar CSV</a></div>
       </figure>
+      <figure class="quadro grafico" id="g-efic">
+        <figcaption>
+          <h3>Quanto do nutriente aplicado sai na colheita</h3>
+          <p class="sub">Eficiência de uso: nutriente que sai com a colheita dividido por tudo o que entra (adubo, esterco, fixação biológica, deposição), em %. FAOSTAT.</p>
+        </figcaption>
+        <div class="legenda"></div>
+        <div class="plot"></div>
+        <p class="nota">Em dezembro de 2026 a FAO recalculou a série inteira. A eficiência do nitrogênio em 2023, antes publicada como 73%, passou a 62%.</p>
+        <div class="rodape-fig"><button class="botao alternar" type="button">Ver tabela</button><a href="dados/br_anual_balanco_nutrientes_faostat.csv" download>Baixar CSV</a></div>
+      </figure>
     </div>
   </div>
 </section>
 
-<section id="series" aria-labelledby="t-series">
-  <h2 id="t-series">Séries consolidadas</h2>
-  <p class="intro">Dezessete arquivos CSV (UTF-8, vírgula, ponto decimal) gerados por <code>scripts/consolidar.py</code>. Os três painéis juntam várias fontes na mesma tabela; os demais mantêm uma fonte por arquivo. Abra "Colunas" para ver descrição, unidade e fonte de cada variável.</p>
+<section id="series" aria-labelledby="t-series" class="largura">
+  <h2 id="t-series">Baixar séries consolidadas</h2>
+  <p class="intro">Arquivos CSV (UTF-8, vírgula, ponto decimal) prontos para análise. Os três painéis juntam várias fontes na mesma tabela; os demais mantêm uma fonte por arquivo.</p>
+  <div class="seg" id="f-nivel" role="group" aria-label="Nível dos dados"></div>
   <div class="arquivos" id="lista-series"><p class="erro">Carregando a lista de arquivos.</p></div>
-  <p class="nota"><a href="dados/DICIONARIO.csv" download>Baixar o dicionário completo (CSV)</a> · <a href="dados/metadados.json" download>metadados.json</a></p>
+  <p class="nota"><a href="dados/DICIONARIO.csv" download>Baixar o dicionário completo (CSV)</a> ou <a href="dados/metadados.json" download>os metadados (JSON)</a>.</p>
 </section>
 
-<section id="originais" aria-labelledby="t-originais">
+<section id="originais" aria-labelledby="t-originais" class="largura">
   <h2 id="t-originais">Arquivos originais</h2>
   <p class="intro">Os arquivos como vieram de cada fonte (<code>brutos/</code>) e os recortes derivados (<code>tratados/</code>), registrados no <code>MANIFESTO.csv</code> com origem, data de download e SHA-256.</p>
   <div class="filtros">
     <label>Fonte <select id="f-fonte"><option value="">Todas</option></select></label>
+    <label>Baixado em <select id="f-versao"><option value="">Qualquer data</option></select></label>
     <label>Buscar <input id="f-busca" type="search" placeholder="nome ou descrição" autocomplete="off"></label>
     <span class="contagem" id="f-contagem" aria-live="polite"></span>
   </div>
   <div class="rolagem alta" tabindex="0" role="region" aria-label="Tabela de arquivos originais">
     <table>
-      <thead><tr><th>Arquivo</th><th>Fonte</th><th>Descrição</th><th class="n">Tamanho</th><th>Download</th></tr></thead>
+      <thead><tr><th scope="col">Arquivo</th><th scope="col">Fonte</th><th scope="col">Descrição</th><th scope="col" class="n">Tamanho</th><th scope="col">Download</th></tr></thead>
       <tbody id="lista-originais"><tr><td colspan="5">Carregando o manifesto.</td></tr></tbody>
     </table>
   </div>
   <p class="nota"><a href="dados/MANIFESTO.csv" download>Baixar o manifesto (CSV)</a></p>
 </section>
 
-<section id="sobre" aria-labelledby="t-sobre">
+<section id="sobre" aria-labelledby="t-sobre" class="largura">
   <h2 id="t-sobre">Sobre os dados</h2>
   <div class="sobre">
-    <div class="cartao">
+    <div>
       <h3>Fontes</h3>
       <ul>
         <li><strong>FAOSTAT</strong>: fertilizantes por nutriente e por produto, balanço de nutrientes, esterco e matriz de comércio.</li>
         <li><strong>ANDA</strong>: entregas, produção, importação e exportação mensais (PDFs "Principais Indicadores") e, até 2012, as mesmas séries via Ipeadata.</li>
-        <li><strong>IBGE</strong>: Indicadores de Desenvolvimento Sustentável, Censos Agropecuários de 2006 e 2017, PAM, PPM e LSPA, pelo SIDRA.</li>
-        <li><strong>Comex Stat</strong> (MDIC): importação e exportação por NCM, país e UF, mês a mês.</li>
+        <li><strong>IBGE</strong>: Indicadores de Desenvolvimento Sustentável, Censos Agropecuários de 2006 e 2017, PAM, PPM e LSPA, pelo SIDRA; malha municipal de 2022.</li>
+        <li><strong>Comex Stat</strong> (MDIC): importação e exportação por NCM, país, UF e porto de entrada.</li>
         <li><strong>Banco Mundial</strong>: preços internacionais de commodities (Pink Sheet).</li>
         <li><strong>Banco Central</strong>: taxas de câmbio nominal e real (SGS).</li>
+        <li><strong>Natural Earth</strong>: contorno dos países, em domínio público.</li>
       </ul>
     </div>
-    <div class="cartao">
+    <div>
       <h3>Cuidados ao usar</h3>
       <ul>
-        <li><strong>Unidades.</strong> FAOSTAT e IDS medem nutriente (N, P2O5, K2O); ANDA e Comex Stat medem produto. As séries não se somam.</li>
+        <li><strong>Unidades.</strong> FAOSTAT e IDS medem nutriente (N, P₂O₅, K₂O); ANDA e Comex Stat medem produto. As séries não se somam.</li>
         <li><strong>Uso agrícola da FAOSTAT.</strong> De 2002 em diante é imputado pela FAO, não informado pelo país.</li>
-        <li><strong>Nível estadual.</strong> A série pública de entregas por nutriente e UF vai só de 2007 a 2014.</li>
-        <li><strong>Ano parcial.</strong> 2026 vai até agosto na ANDA e até outubro no Comex Stat.</li>
+        <li><strong>Balanço de nutrientes.</strong> A FAO revisou a série inteira em dezembro de 2026. Não misture com valores da versão anterior.</li>
+        <li><strong>Estado de destino.</strong> É o declarado na importação, não onde o adubo é aplicado. A série pública de entregas por nutriente e estado vai só de 2007 a 2014.</li>
+        <li><strong>Porto de entrada.</strong> É a unidade da Receita que liberou a carga. A alfândega de Belém inclui Barcarena, a de Salvador inclui Aratu e a de Manaus atende Itacoatiara.</li>
+        <li><strong>Ano parcial.</strong> 2026 vai até setembro na ANDA e até novembro no Comex Stat.</li>
         <li><strong>Preços.</strong> O KCl passa a ser cotado CFR Brasil em jan/2020 e a ureia, FOB Oriente Médio em mar/2022.</li>
       </ul>
     </div>
-    <div class="cartao">
+    <div>
       <h3>Como reproduzir</h3>
-      <p>Cada execução do script de download cria uma pasta datada, sem apagar as anteriores, para que a versão usada em cada análise possa ser citada.</p>
-      <pre>python scripts/baixar_bases.py
+      <p>Cada download cria uma pasta datada, sem apagar as anteriores, para que a versão usada em cada análise possa ser citada.</p>
+      <pre>python scripts/baixar_bases.py --so-novos
 python scripts/consolidar.py
-python scripts/validar_consolidados.py</pre>
+python scripts/validar_consolidados.py
+python scripts/gerar_mapas.py</pre>
     </div>
-    <div class="cartao">
+    <div>
       <h3>Como citar e licença</h3>
-      <p>DANIEL, L. P. <em>Fertilizantes no Brasil: repositório de dados</em>. Versão <span id="cit-versao">2026-11-19</span>. [S. l.]: GitHub, <span id="cit-ano">2026</span>. Disponível em: https://github.com/DanielLindomar/fertilizantes-brasil-dados.</p>
+      <p>DANIEL, L. P. <em>Fertilizantes no Brasil: repositório de dados</em>. Versão <span id="cit-versao">2026-12-23</span>. [S. l.]: GitHub, <span id="cit-ano">2026</span>. Disponível em: https://github.com/DanielLindomar/fertilizantes-brasil-dados.</p>
       <p class="nota">Cite também a fonte original de cada série, indicada na coluna "fonte" do dicionário.</p>
       <p class="nota">Séries consolidadas e textos: <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license noopener">CC BY 4.0</a>. Scripts e código do site: MIT. Bases originais: termos de uso de cada instituição.</p>
       <p class="nota" id="versao"></p>
@@ -199,10 +273,12 @@ python scripts/validar_consolidados.py</pre>
 </main>
 
 <footer class="pe">
-  <div class="largura" id="pe-texto">Dados de fontes públicas, consolidados por script. Nada é interpolado: onde a fonte não tem o dado, a célula fica vazia. Séries consolidadas sob CC BY 4.0; código sob MIT.</div>
+  <div class="largura">Dados de fontes públicas, consolidados por script. Nada é interpolado: onde a fonte não tem o dado, a célula fica vazia. Séries consolidadas sob CC BY 4.0; código sob MIT.</div>
 </footer>
 
 <script src="assets/config.js"></script>
+<script src="assets/base.js"></script>
+<script src="assets/mapas.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

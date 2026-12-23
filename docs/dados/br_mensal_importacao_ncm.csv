@@ -9409,7 +9409,7 @@ data,ano,mes,ncm,descricao,grupo_sh4,importacao_t,importacao_fob_usd,importacao_
 2025-12-01,2025,12,31059019,Outros nitratos de sódio potássico,3105,200,157326,170130
 2025-12-01,2025,12,31059090,Outros adubos/fertilizantes minerais químicos com nitrogênio e potássio,3105,16191.468,10046426,10798360
 2026-01-01,2026,1,31010000,"Adubos (fertilizantes) de origem animal ou vegetal, mesmo misturados entre si ou tratados quimicamente; adubos (fertilizantes) resultantes da mistura ou do tratamento químico de produtos de origem animal ou vegetal",3101,902.013,2178874,2224186
-2026-01-01,2026,1,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,421930.019,168609009,182118058
+2026-01-01,2026,1,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,421930.018,168609008,182118057
 2026-01-01,2026,1,31021090,"Outra ureia, mesmo em solução aquosa",3102,0.275,2083,2870
 2026-01-01,2026,1,31022100,Sulfato de amônio,3102,727114.703,119535050,133401810
 2026-01-01,2026,1,31022910,Sulfonitrato de amônio,3102,66,21376,23985
@@ -9438,11 +9438,11 @@ data,ano,mes,ncm,descricao,grupo_sh4,importacao_t,importacao_fob_usd,importacao_
 2026-01-01,2026,1,31059011,"Nitrato de sódio potássico, com teor de nitrogênio (azoto) não superior a 15 %, em peso, e de óxido de potássio (K2O) não superior a 15 %, em peso",3105,2.7,4202,6654
 2026-01-01,2026,1,31059090,Outros adubos/fertilizantes minerais químicos com nitrogênio e potássio,3105,6162.131,7043555,7384551
 2026-02-01,2026,2,31010000,"Adubos (fertilizantes) de origem animal ou vegetal, mesmo misturados entre si ou tratados quimicamente; adubos (fertilizantes) resultantes da mistura ou do tratamento químico de produtos de origem animal ou vegetal",3101,651.442,1344517,1394570
-2026-02-01,2026,2,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,323593.216,131679032,142629773
+2026-02-01,2026,2,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,323593.216,131679030,142629770
 2026-02-01,2026,2,31021090,"Outra ureia, mesmo em solução aquosa",3102,365.579,179898,196702
 2026-02-01,2026,2,31022100,Sulfato de amônio,3102,382977.383,65487615,73624011
 2026-02-01,2026,2,31022910,Sulfonitrato de amônio,3102,32,10365,11548
-2026-02-01,2026,2,31023000,"Nitrato de amônio, mesmo em solução aquosa",3102,44832.706,15631618,18974863
+2026-02-01,2026,2,31023000,"Nitrato de amônio, mesmo em solução aquosa",3102,44848.947,15637416,18980661
 2026-02-01,2026,2,31024000,Misturas de nitrato de amônio com carbonato de cálcio ou com outras matérias inorgânicas desprovidas de poder fertilizante,3102,24539.15,6589633,7417749
 2026-02-01,2026,2,31025011,"Nitrato de sódio, natural, com teor de nitrogênio (azoto) não superior a 16,3 %, em peso",3102,436,337484,364050
 2026-02-01,2026,2,31025090,Outros nitratos de sódio,3102,388.001,310923,325907
@@ -9466,7 +9466,7 @@ data,ano,mes,ncm,descricao,grupo_sh4,importacao_t,importacao_fob_usd,importacao_
 2026-02-01,2026,2,31059019,Outros nitratos de sódio potássico,3105,500,368620,400306
 2026-02-01,2026,2,31059090,Outros adubos/fertilizantes minerais químicos com nitrogênio e potássio,3105,10841.068,6093688,6382736
 2026-03-01,2026,3,31010000,"Adubos (fertilizantes) de origem animal ou vegetal, mesmo misturados entre si ou tratados quimicamente; adubos (fertilizantes) resultantes da mistura ou do tratamento químico de produtos de origem animal ou vegetal",3101,675.597,1000939,1041951
-2026-03-01,2026,3,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,405277.787,199327489,211405944
+2026-03-01,2026,3,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,405277.787,199327487,211405943
 2026-03-01,2026,3,31021090,"Outra ureia, mesmo em solução aquosa",3102,1.35,9390,9608
 2026-03-01,2026,3,31022100,Sulfato de amônio,3102,285244.177,51697869,57821942
 2026-03-01,2026,3,31023000,"Nitrato de amônio, mesmo em solução aquosa",3102,63647.879,18094513,21944065
@@ -9494,7 +9494,7 @@ data,ano,mes,ncm,descricao,grupo_sh4,importacao_t,importacao_fob_usd,importacao_
 2026-03-01,2026,3,31059019,Outros nitratos de sódio potássico,3105,776,580710,629124
 2026-03-01,2026,3,31059090,Outros adubos/fertilizantes minerais químicos com nitrogênio e potássio,3105,1449.507,3268973,3375151
 2026-04-01,2026,4,31010000,"Adubos (fertilizantes) de origem animal ou vegetal, mesmo misturados entre si ou tratados quimicamente; adubos (fertilizantes) resultantes da mistura ou do tratamento químico de produtos de origem animal ou vegetal",3101,365.155,921338,949295
-2026-04-01,2026,4,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,257576.164,148020101,156397103
+2026-04-01,2026,4,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,257576.164,148020101,156397104
 2026-04-01,2026,4,31021090,"Outra ureia, mesmo em solução aquosa",3102,0.907,12326,13035
 2026-04-01,2026,4,31022100,Sulfato de amônio,3102,351031.714,70037196,77538022
 2026-04-01,2026,4,31022990,"Outros sais duplos e misturas, de sulfato de amônio e nitrato de amônio:",3102,3.698,5392,5417
@@ -9523,7 +9523,7 @@ data,ano,mes,ncm,descricao,grupo_sh4,importacao_t,importacao_fob_usd,importacao_
 2026-04-01,2026,4,31059011,"Nitrato de sódio potássico, com teor de nitrogênio (azoto) não superior a 15 %, em peso, e de óxido de potássio (K2O) não superior a 15 %, em peso",3105,1100,648140,742500
 2026-04-01,2026,4,31059090,Outros adubos/fertilizantes minerais químicos com nitrogênio e potássio,3105,1703.835,1928943,2025629
 2026-05-01,2026,5,31010000,"Adubos (fertilizantes) de origem animal ou vegetal, mesmo misturados entre si ou tratados quimicamente; adubos (fertilizantes) resultantes da mistura ou do tratamento químico de produtos de origem animal ou vegetal",3101,314.01,577156,605955
-2026-05-01,2026,5,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,116277.62,66508222,71659167
+2026-05-01,2026,5,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,116277.62,66508223,71659168
 2026-05-01,2026,5,31021090,"Outra ureia, mesmo em solução aquosa",3102,28.2,14796,18000
 2026-05-01,2026,5,31022100,Sulfato de amônio,3102,350909.359,81296450,90528455
 2026-05-01,2026,5,31022910,Sulfonitrato de amônio,3102,32,10357,11616
@@ -9551,14 +9551,14 @@ data,ano,mes,ncm,descricao,grupo_sh4,importacao_t,importacao_fob_usd,importacao_
 2026-05-01,2026,5,31059011,"Nitrato de sódio potássico, com teor de nitrogênio (azoto) não superior a 15 %, em peso, e de óxido de potássio (K2O) não superior a 15 %, em peso",3105,1014.85,625072,727203
 2026-05-01,2026,5,31059019,Outros nitratos de sódio potássico,3105,979,604077,660601
 2026-05-01,2026,5,31059090,Outros adubos/fertilizantes minerais químicos com nitrogênio e potássio,3105,3716.566,5895775,6279090
-2026-06-01,2026,6,31010000,"Adubos (fertilizantes) de origem animal ou vegetal, mesmo misturados entre si ou tratados quimicamente; adubos (fertilizantes) resultantes da mistura ou do tratamento químico de produtos de origem animal ou vegetal",3101,692.058,922759,960058
+2026-06-01,2026,6,31010000,"Adubos (fertilizantes) de origem animal ou vegetal, mesmo misturados entre si ou tratados quimicamente; adubos (fertilizantes) resultantes da mistura ou do tratamento químico de produtos de origem animal ou vegetal",3101,692.058,922758,960056
 2026-06-01,2026,6,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,186460.695,109254719,115657830
 2026-06-01,2026,6,31022100,Sulfato de amônio,3102,313771.678,74386917,81575518
 2026-06-01,2026,6,31023000,"Nitrato de amônio, mesmo em solução aquosa",3102,7503.6,3748080,5136874
-2026-06-01,2026,6,31024000,Misturas de nitrato de amônio com carbonato de cálcio ou com outras matérias inorgânicas desprovidas de poder fertilizante,3102,22007.844,10562254,11607010
+2026-06-01,2026,6,31024000,Misturas de nitrato de amônio com carbonato de cálcio ou com outras matérias inorgânicas desprovidas de poder fertilizante,3102,22040.164,10578931,11623687
 2026-06-01,2026,6,31025011,"Nitrato de sódio, natural, com teor de nitrogênio (azoto) não superior a 16,3 %, em peso",3102,432.004,542636,559524
 2026-06-01,2026,6,31025090,Outros nitratos de sódio,3102,244,219597,225489
-2026-06-01,2026,6,31026000,Sais duplos e misturas de nitrato de cálcio e nitrato de amônio,3102,14929.232,3047288,3673296
+2026-06-01,2026,6,31026000,Sais duplos e misturas de nitrato de cálcio e nitrato de amônio,3102,14929.232,3047288,3673297
 2026-06-01,2026,6,31028000,Misturas de ureia com nitrato de amônio em soluções aquosas ou amoniacais,3102,4135.941,1056709,1385771
 2026-06-01,2026,6,31029000,"Outros adubos ou fertilizantes minerais/químicos, nitrogenados, incluindo as misturas não mencionadas nas subposições precedentes",3102,20287.881,4215570,5015795
 2026-06-01,2026,6,31031100,"Superfosfatos, que contenham, em peso, 35 % ou mais de pentóxido de difósforo (P2O5)",3103,255989.092,173758821,180370849
@@ -9566,11 +9566,11 @@ data,ano,mes,ncm,descricao,grupo_sh4,importacao_t,importacao_fob_usd,importacao_
 2026-06-01,2026,6,31039090,"Outros adubos ou fertilizantes minerais/químicos, fosfatados",3103,96651.495,22452098,25352038
 2026-06-01,2026,6,31042010,"Cloreto de potássio, com teor de óxido de potássio (K2O) não superior a 60 %, em peso",3104,10395.44,3601569,4153812
 2026-06-01,2026,6,31042090,Outros cloretos de potássio,3104,1396188.501,490029508,543551245
-2026-06-01,2026,6,31043010,"Sulfato de potássio, com teor de óxido de potássio (K2O) não superior a 52 %, em peso",3104,2820.937,1813488,1889981
+2026-06-01,2026,6,31043010,"Sulfato de potássio, com teor de óxido de potássio (K2O) não superior a 52 %, em peso",3104,2820.937,1813488,1889982
 2026-06-01,2026,6,31043090,Outros sulfatos de potássio,3104,110,77128,79216
 2026-06-01,2026,6,31049090,"Outros adubos ou fertilizantes minerais/químicos, potássicos",3104,22280.569,5573944,6547362
-2026-06-01,2026,6,31051000,"Produtos do presente Capítulo (adubos ou fertilizantes) apresentados em tabletes ou formas semelhantes, ou ainda em embalagens com peso bruto não superior a 10 kg",3105,403.829,1895406,1920163
-2026-06-01,2026,6,31052000,"Adubos (fertilizantes) minerais ou químicos, que contenham os três elementos fertilizantes: nitrogênio (azoto), fósforo e potássio",3105,119091.221,58598256,63300285
+2026-06-01,2026,6,31051000,"Produtos do presente Capítulo (adubos ou fertilizantes) apresentados em tabletes ou formas semelhantes, ou ainda em embalagens com peso bruto não superior a 10 kg",3105,403.829,1895406,1920162
+2026-06-01,2026,6,31052000,"Adubos (fertilizantes) minerais ou químicos, que contenham os três elementos fertilizantes: nitrogênio (azoto), fósforo e potássio",3105,119091.221,58598255,63300285
 2026-06-01,2026,6,31053000,Hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal),3105,3124.55,2779505,2864078
 2026-06-01,2026,6,31054000,"Diidrogeno-ortofosfato de amônio (fosfato monoamônico ou monoamoniacal), mesmo misturado com hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal)",3105,370812.591,313204188,328044403
 2026-06-01,2026,6,31055100,Adubos ou fertilizantes que contenham nitratos e fosfatos,3105,9.044,14644,15209
@@ -9581,24 +9581,24 @@ data,ano,mes,ncm,descricao,grupo_sh4,importacao_t,importacao_fob_usd,importacao_
 2026-07-01,2026,7,31010000,"Adubos (fertilizantes) de origem animal ou vegetal, mesmo misturados entre si ou tratados quimicamente; adubos (fertilizantes) resultantes da mistura ou do tratamento químico de produtos de origem animal ou vegetal",3101,345.303,678314,711058
 2026-07-01,2026,7,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,602406.266,252013798,271169300
 2026-07-01,2026,7,31021090,"Outra ureia, mesmo em solução aquosa",3102,0.498,442,516
-2026-07-01,2026,7,31022100,Sulfato de amônio,3102,484006.968,100553620,112494089
+2026-07-01,2026,7,31022100,Sulfato de amônio,3102,484015.565,100555612,112496081
 2026-07-01,2026,7,31023000,"Nitrato de amônio, mesmo em solução aquosa",3102,138406.039,58888173,65630669
 2026-07-01,2026,7,31024000,Misturas de nitrato de amônio com carbonato de cálcio ou com outras matérias inorgânicas desprovidas de poder fertilizante,3102,26416.232,13272823,14326548
 2026-07-01,2026,7,31025011,"Nitrato de sódio, natural, com teor de nitrogênio (azoto) não superior a 16,3 %, em peso",3102,423.6,506206,523847
 2026-07-01,2026,7,31025090,Outros nitratos de sódio,3102,800,623487,652049
-2026-07-01,2026,7,31026000,Sais duplos e misturas de nitrato de cálcio e nitrato de amônio,3102,12284.359,2590911,3078793
+2026-07-01,2026,7,31026000,Sais duplos e misturas de nitrato de cálcio e nitrato de amônio,3102,12284.445,2590929,3078811
 2026-07-01,2026,7,31028000,Misturas de ureia com nitrato de amônio em soluções aquosas ou amoniacais,3102,9004.118,3871771,5001258
-2026-07-01,2026,7,31029000,"Outros adubos ou fertilizantes minerais/químicos, nitrogenados, incluindo as misturas não mencionadas nas subposições precedentes",3102,31726.634,11387517,12611774
-2026-07-01,2026,7,31031100,"Superfosfatos, que contenham, em peso, 35 % ou mais de pentóxido de difósforo (P2O5)",3103,244800.851,165350901,172881013
+2026-07-01,2026,7,31029000,"Outros adubos ou fertilizantes minerais/químicos, nitrogenados, incluindo as misturas não mencionadas nas subposições precedentes",3102,31726.694,11387530,12611787
+2026-07-01,2026,7,31031100,"Superfosfatos, que contenham, em peso, 35 % ou mais de pentóxido de difósforo (P2O5)",3103,244800.851,165350901,172881012
 2026-07-01,2026,7,31031900,Outros superfosfatos,3103,238294.945,62626566,69763452
 2026-07-01,2026,7,31039090,"Outros adubos ou fertilizantes minerais/químicos, fosfatados",3103,10887.276,2984887,3282826
 2026-07-01,2026,7,31042010,"Cloreto de potássio, com teor de óxido de potássio (K2O) não superior a 60 %, em peso",3104,44059.466,15657274,17938876
-2026-07-01,2026,7,31042090,Outros cloretos de potássio,3104,1488227.739,534327671,588908437
+2026-07-01,2026,7,31042090,Outros cloretos de potássio,3104,1488264.729,534342356,588923122
 2026-07-01,2026,7,31043010,"Sulfato de potássio, com teor de óxido de potássio (K2O) não superior a 52 %, em peso",3104,3366.605,2163108,2269379
 2026-07-01,2026,7,31043090,Outros sulfatos de potássio,3104,102.75,108959,111358
 2026-07-01,2026,7,31049090,"Outros adubos ou fertilizantes minerais/químicos, potássicos",3104,13339.342,4366055,4726845
 2026-07-01,2026,7,31051000,"Produtos do presente Capítulo (adubos ou fertilizantes) apresentados em tabletes ou formas semelhantes, ou ainda em embalagens com peso bruto não superior a 10 kg",3105,388.785,2252822,2294349
-2026-07-01,2026,7,31052000,"Adubos (fertilizantes) minerais ou químicos, que contenham os três elementos fertilizantes: nitrogênio (azoto), fósforo e potássio",3105,160933.036,81843566,88142755
+2026-07-01,2026,7,31052000,"Adubos (fertilizantes) minerais ou químicos, que contenham os três elementos fertilizantes: nitrogênio (azoto), fósforo e potássio",3105,160933.431,81843762,88142951
 2026-07-01,2026,7,31053000,Hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal),3105,2578.185,2277412,2343453
 2026-07-01,2026,7,31054000,"Diidrogeno-ortofosfato de amônio (fosfato monoamônico ou monoamoniacal), mesmo misturado com hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal)",3105,326615.851,270486077,285394547
 2026-07-01,2026,7,31055900,"Outros adubos/fertilizantes minerais químicos, com nitrogênio e fósforo",3105,268392.421,177174477,186315421
@@ -9609,7 +9609,7 @@ data,ano,mes,ncm,descricao,grupo_sh4,importacao_t,importacao_fob_usd,importacao_
 2026-08-01,2026,8,31010000,"Adubos (fertilizantes) de origem animal ou vegetal, mesmo misturados entre si ou tratados quimicamente; adubos (fertilizantes) resultantes da mistura ou do tratamento químico de produtos de origem animal ou vegetal",3101,425.78,1397295,1458482
 2026-08-01,2026,8,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,509182.574,210193516,230367483
 2026-08-01,2026,8,31021090,"Outra ureia, mesmo em solução aquosa",3102,88.161,92419,101462
-2026-08-01,2026,8,31022100,Sulfato de amônio,3102,402681.685,82083699,91273676
+2026-08-01,2026,8,31022100,Sulfato de amônio,3102,402693.733,82086221,91276198
 2026-08-01,2026,8,31023000,"Nitrato de amônio, mesmo em solução aquosa",3102,162519.469,58841966,65916587
 2026-08-01,2026,8,31024000,Misturas de nitrato de amônio com carbonato de cálcio ou com outras matérias inorgânicas desprovidas de poder fertilizante,3102,25312.351,8733619,9561587
 2026-08-01,2026,8,31025011,"Nitrato de sódio, natural, com teor de nitrogênio (azoto) não superior a 16,3 %, em peso",3102,132,168006,171689
@@ -9617,72 +9617,100 @@ data,ano,mes,ncm,descricao,grupo_sh4,importacao_t,importacao_fob_usd,importacao_
 2026-08-01,2026,8,31026000,Sais duplos e misturas de nitrato de cálcio e nitrato de amônio,3102,3948.763,931909,1046914
 2026-08-01,2026,8,31028000,Misturas de ureia com nitrato de amônio em soluções aquosas ou amoniacais,3102,5000.888,1270226,1716849
 2026-08-01,2026,8,31029000,"Outros adubos ou fertilizantes minerais/químicos, nitrogenados, incluindo as misturas não mencionadas nas subposições precedentes",3102,37272.022,12537925,13833901
-2026-08-01,2026,8,31031100,"Superfosfatos, que contenham, em peso, 35 % ou mais de pentóxido de difósforo (P2O5)",3103,90023.787,61070377,64078659
-2026-08-01,2026,8,31031900,Outros superfosfatos,3103,213762.857,53618424,61543569
+2026-08-01,2026,8,31031100,"Superfosfatos, que contenham, em peso, 35 % ou mais de pentóxido de difósforo (P2O5)",3103,84773.787,57293527,60139860
+2026-08-01,2026,8,31031900,Outros superfosfatos,3103,213774.21,53621181,61546326
 2026-08-01,2026,8,31039090,"Outros adubos ou fertilizantes minerais/químicos, fosfatados",3103,15218.019,3016761,3442877
 2026-08-01,2026,8,31042010,"Cloreto de potássio, com teor de óxido de potássio (K2O) não superior a 60 %, em peso",3104,11180.34,3811852,4570584
-2026-08-01,2026,8,31042090,Outros cloretos de potássio,3104,895727.196,315086660,355413955
+2026-08-01,2026,8,31042090,Outros cloretos de potássio,3104,895728.006,315086972,355414267
 2026-08-01,2026,8,31043010,"Sulfato de potássio, com teor de óxido de potássio (K2O) não superior a 52 %, em peso",3104,1625.1,1117529,1168110
 2026-08-01,2026,8,31043090,Outros sulfatos de potássio,3104,24,19807,19920
 2026-08-01,2026,8,31049090,"Outros adubos ou fertilizantes minerais/químicos, potássicos",3104,32951.06,7417817,8831370
 2026-08-01,2026,8,31051000,"Produtos do presente Capítulo (adubos ou fertilizantes) apresentados em tabletes ou formas semelhantes, ou ainda em embalagens com peso bruto não superior a 10 kg",3105,790.142,3799046,3861303
-2026-08-01,2026,8,31052000,"Adubos (fertilizantes) minerais ou químicos, que contenham os três elementos fertilizantes: nitrogênio (azoto), fósforo e potássio",3105,38103.24,23763726,25263239
-2026-08-01,2026,8,31053000,Hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal),3105,6144.8,4768054,4952353
-2026-08-01,2026,8,31054000,"Diidrogeno-ortofosfato de amônio (fosfato monoamônico ou monoamoniacal), mesmo misturado com hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal)",3105,269121.32,224527132,235207254
+2026-08-01,2026,8,31052000,"Adubos (fertilizantes) minerais ou químicos, que contenham os três elementos fertilizantes: nitrogênio (azoto), fósforo e potássio",3105,38103.24,23763725,25263236
+2026-08-01,2026,8,31053000,Hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal),3105,6144.8,4768055,4952354
+2026-08-01,2026,8,31054000,"Diidrogeno-ortofosfato de amônio (fosfato monoamônico ou monoamoniacal), mesmo misturado com hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal)",3105,256521.32,213572692,223863512
 2026-08-01,2026,8,31055100,Adubos ou fertilizantes que contenham nitratos e fosfatos,3105,21993.133,12179038,13244935
 2026-08-01,2026,8,31055900,"Outros adubos/fertilizantes minerais químicos, com nitrogênio e fósforo",3105,135574.714,75441345,80072429
 2026-08-01,2026,8,31056000,"Adubos (fertilizantes) minerais ou químicos, que contenham os dois elementos fertilizantes: fósforo e potássio",3105,773.601,1861980,1952050
 2026-08-01,2026,8,31059090,Outros adubos/fertilizantes minerais químicos com nitrogênio e potássio,3105,37564.392,11623106,12518854
 2026-09-01,2026,9,31010000,"Adubos (fertilizantes) de origem animal ou vegetal, mesmo misturados entre si ou tratados quimicamente; adubos (fertilizantes) resultantes da mistura ou do tratamento químico de produtos de origem animal ou vegetal",3101,606.111,1028915,1094982
-2026-09-01,2026,9,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,711166.643,288873453,318864957
-2026-09-01,2026,9,31022100,Sulfato de amônio,3102,499857.502,98063605,109667981
-2026-09-01,2026,9,31023000,"Nitrato de amônio, mesmo em solução aquosa",3102,60189.74,21349574,24498539
-2026-09-01,2026,9,31024000,Misturas de nitrato de amônio com carbonato de cálcio ou com outras matérias inorgânicas desprovidas de poder fertilizante,3102,21574,6304154,7097092
+2026-09-01,2026,9,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,711264.529,288915929,318907433
+2026-09-01,2026,9,31022100,Sulfato de amônio,3102,539931.343,98084772,109689148
+2026-09-01,2026,9,31023000,"Nitrato de amônio, mesmo em solução aquosa",3102,60190.687,21349942,24498907
+2026-09-01,2026,9,31024000,Misturas de nitrato de amônio com carbonato de cálcio ou com outras matérias inorgânicas desprovidas de poder fertilizante,3102,21609.398,6316383,7109321
 2026-09-01,2026,9,31025011,"Nitrato de sódio, natural, com teor de nitrogênio (azoto) não superior a 16,3 %, em peso",3102,172,180412,197630
 2026-09-01,2026,9,31025090,Outros nitratos de sódio,3102,384,342249,357443
-2026-09-01,2026,9,31026000,Sais duplos e misturas de nitrato de cálcio e nitrato de amônio,3102,8693.606,1781492,2097493
-2026-09-01,2026,9,31029000,"Outros adubos ou fertilizantes minerais/químicos, nitrogenados, incluindo as misturas não mencionadas nas subposições precedentes",3102,37260.776,10797978,12185789
+2026-09-01,2026,9,31026000,Sais duplos e misturas de nitrato de cálcio e nitrato de amônio,3102,8697.126,1782247,2098248
+2026-09-01,2026,9,31029000,"Outros adubos ou fertilizantes minerais/químicos, nitrogenados, incluindo as misturas não mencionadas nas subposições precedentes",3102,37267.361,10799824,12187635
 2026-09-01,2026,9,31031100,"Superfosfatos, que contenham, em peso, 35 % ou mais de pentóxido de difósforo (P2O5)",3103,29330.006,19602579,20554058
-2026-09-01,2026,9,31031900,Outros superfosfatos,3103,181861.295,40779415,47329298
+2026-09-01,2026,9,31031900,Outros superfosfatos,3103,181866.715,40780676,47330559
 2026-09-01,2026,9,31039090,"Outros adubos ou fertilizantes minerais/químicos, fosfatados",3103,24000.014,4391901,4921654
 2026-09-01,2026,9,31042010,"Cloreto de potássio, com teor de óxido de potássio (K2O) não superior a 60 %, em peso",3104,0.01,28,30
-2026-09-01,2026,9,31042090,Outros cloretos de potássio,3104,1075873.521,380561941,424397128
+2026-09-01,2026,9,31042090,Outros cloretos de potássio,3104,1076243.454,380688517,424523740
 2026-09-01,2026,9,31043010,"Sulfato de potássio, com teor de óxido de potássio (K2O) não superior a 52 %, em peso",3104,1321.6,971340,1012121
 2026-09-01,2026,9,31043090,Outros sulfatos de potássio,3104,0.002,71,71
 2026-09-01,2026,9,31049090,"Outros adubos ou fertilizantes minerais/químicos, potássicos",3104,194.052,380514,403879
-2026-09-01,2026,9,31051000,"Produtos do presente Capítulo (adubos ou fertilizantes) apresentados em tabletes ou formas semelhantes, ou ainda em embalagens com peso bruto não superior a 10 kg",3105,996.986,5015140,5079551
-2026-09-01,2026,9,31052000,"Adubos (fertilizantes) minerais ou químicos, que contenham os três elementos fertilizantes: nitrogênio (azoto), fósforo e potássio",3105,110094.069,51269013,56228821
+2026-09-01,2026,9,31051000,"Produtos do presente Capítulo (adubos ou fertilizantes) apresentados em tabletes ou formas semelhantes, ou ainda em embalagens com peso bruto não superior a 10 kg",3105,997.675,5022835,5087267
+2026-09-01,2026,9,31052000,"Adubos (fertilizantes) minerais ou químicos, que contenham os três elementos fertilizantes: nitrogênio (azoto), fósforo e potássio",3105,110124.844,51283039,56242847
 2026-09-01,2026,9,31053000,Hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal),3105,57.3,134325,136571
-2026-09-01,2026,9,31054000,"Diidrogeno-ortofosfato de amônio (fosfato monoamônico ou monoamoniacal), mesmo misturado com hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal)",3105,211648.687,172222613,181977159
+2026-09-01,2026,9,31054000,"Diidrogeno-ortofosfato de amônio (fosfato monoamônico ou monoamoniacal), mesmo misturado com hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal)",3105,212104.976,172635021,182389567
 2026-09-01,2026,9,31055100,Adubos ou fertilizantes que contenham nitratos e fosfatos,3105,16191.299,5747178,6605674
-2026-09-01,2026,9,31055900,"Outros adubos/fertilizantes minerais químicos, com nitrogênio e fósforo",3105,103101.609,60129239,64105615
+2026-09-01,2026,9,31055900,"Outros adubos/fertilizantes minerais químicos, com nitrogênio e fósforo",3105,103101.609,60129239,64105614
 2026-09-01,2026,9,31056000,"Adubos (fertilizantes) minerais ou químicos, que contenham os dois elementos fertilizantes: fósforo e potássio",3105,1069.122,2452483,2599938
 2026-09-01,2026,9,31059011,"Nitrato de sódio potássico, com teor de nitrogênio (azoto) não superior a 15 %, em peso, e de óxido de potássio (K2O) não superior a 15 %, em peso",3105,404.2,277933,325818
 2026-09-01,2026,9,31059090,Outros adubos/fertilizantes minerais químicos com nitrogênio e potássio,3105,6047.068,4104343,4523389
 2026-10-01,2026,10,31010000,"Adubos (fertilizantes) de origem animal ou vegetal, mesmo misturados entre si ou tratados quimicamente; adubos (fertilizantes) resultantes da mistura ou do tratamento químico de produtos de origem animal ou vegetal",3101,619.095,1482411,1545047
-2026-10-01,2026,10,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,1062527.395,452529085,497202816
+2026-10-01,2026,10,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,1063358.968,452915330,497589059
 2026-10-01,2026,10,31021090,"Outra ureia, mesmo em solução aquosa",3102,500.526,226840,274867
-2026-10-01,2026,10,31022100,Sulfato de amônio,3102,1267484.489,261059771,290762530
-2026-10-01,2026,10,31023000,"Nitrato de amônio, mesmo em solução aquosa",3102,67492.588,24259979,27618599
-2026-10-01,2026,10,31024000,Misturas de nitrato de amônio com carbonato de cálcio ou com outras matérias inorgânicas desprovidas de poder fertilizante,3102,55524.825,15821679,18206887
+2026-10-01,2026,10,31022100,Sulfato de amônio,3102,1265256.404,260624333,290327092
+2026-10-01,2026,10,31023000,"Nitrato de amônio, mesmo em solução aquosa",3102,67495.407,24261122,27619742
+2026-10-01,2026,10,31024000,Misturas de nitrato de amônio com carbonato de cálcio ou com outras matérias inorgânicas desprovidas de poder fertilizante,3102,55676.643,15873640,18258848
 2026-10-01,2026,10,31025011,"Nitrato de sódio, natural, com teor de nitrogênio (azoto) não superior a 16,3 %, em peso",3102,560,562230,647311
-2026-10-01,2026,10,31025090,Outros nitratos de sódio,3102,712,607060,626751
+2026-10-01,2026,10,31025090,Outros nitratos de sódio,3102,712,607060,626752
 2026-10-01,2026,10,31026000,Sais duplos e misturas de nitrato de cálcio e nitrato de amônio,3102,19844,3847772,4923352
 2026-10-01,2026,10,31028000,Misturas de ureia com nitrato de amônio em soluções aquosas ou amoniacais,3102,4800.005,1567462,1953635
-2026-10-01,2026,10,31029000,"Outros adubos ou fertilizantes minerais/químicos, nitrogenados, incluindo as misturas não mencionadas nas subposições precedentes",3102,34588.25,9979701,11397646
-2026-10-01,2026,10,31031100,"Superfosfatos, que contenham, em peso, 35 % ou mais de pentóxido de difósforo (P2O5)",3103,32475.687,20315602,21331292
-2026-10-01,2026,10,31031900,Outros superfosfatos,3103,115733.371,28050209,31831689
+2026-10-01,2026,10,31029000,"Outros adubos ou fertilizantes minerais/químicos, nitrogenados, incluindo as misturas não mencionadas nas subposições precedentes",3102,34648.307,9995921,11413866
+2026-10-01,2026,10,31031100,"Superfosfatos, que contenham, em peso, 35 % ou mais de pentóxido de difósforo (P2O5)",3103,32704.767,20461529,21477219
+2026-10-01,2026,10,31031900,Outros superfosfatos,3103,115741.378,28052246,31833726
 2026-10-01,2026,10,31039090,"Outros adubos ou fertilizantes minerais/químicos, fosfatados",3103,37945.222,7763902,8709442
-2026-10-01,2026,10,31042010,"Cloreto de potássio, com teor de óxido de potássio (K2O) não superior a 60 %, em peso",3104,20515.001,6543846,7765661
-2026-10-01,2026,10,31042090,Outros cloretos de potássio,3104,1014142.978,339784561,385217134
+2026-10-01,2026,10,31042010,"Cloreto de potássio, com teor de óxido de potássio (K2O) não superior a 60 %, em peso",3104,20547.84,6556353,7778168
+2026-10-01,2026,10,31042090,Outros cloretos de potássio,3104,1015185.013,340184885,385617461
 2026-10-01,2026,10,31043010,"Sulfato de potássio, com teor de óxido de potássio (K2O) não superior a 52 %, em peso",3104,1463.557,1129681,1184086
-2026-10-01,2026,10,31049090,"Outros adubos ou fertilizantes minerais/químicos, potássicos",3104,13012,4008586,4258360
+2026-10-01,2026,10,31049090,"Outros adubos ou fertilizantes minerais/químicos, potássicos",3104,13054.904,4021976,4271750
 2026-10-01,2026,10,31051000,"Produtos do presente Capítulo (adubos ou fertilizantes) apresentados em tabletes ou formas semelhantes, ou ainda em embalagens com peso bruto não superior a 10 kg",3105,1039.986,4993611,5081091
-2026-10-01,2026,10,31052000,"Adubos (fertilizantes) minerais ou químicos, que contenham os três elementos fertilizantes: nitrogênio (azoto), fósforo e potássio",3105,156989.521,77174773,83791222
-2026-10-01,2026,10,31053000,Hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal),3105,7717.979,5724566,6052892
-2026-10-01,2026,10,31054000,"Diidrogeno-ortofosfato de amônio (fosfato monoamônico ou monoamoniacal), mesmo misturado com hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal)",3105,203152.504,167036674,175849854
-2026-10-01,2026,10,31055100,Adubos ou fertilizantes que contenham nitratos e fosfatos,3105,19988.5,7117905,7986206
-2026-10-01,2026,10,31055900,"Outros adubos/fertilizantes minerais químicos, com nitrogênio e fósforo",3105,120798.84,52191616,55903314
+2026-10-01,2026,10,31052000,"Adubos (fertilizantes) minerais ou químicos, que contenham os três elementos fertilizantes: nitrogênio (azoto), fósforo e potássio",3105,157340.079,77351539,83967988
+2026-10-01,2026,10,31053000,Hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal),3105,7783.082,5775346,6103672
+2026-10-01,2026,10,31054000,"Diidrogeno-ortofosfato de amônio (fosfato monoamônico ou monoamoniacal), mesmo misturado com hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal)",3105,203192.525,167070245,175883423
+2026-10-01,2026,10,31055100,Adubos ou fertilizantes que contenham nitratos e fosfatos,3105,20061.406,7147034,8015335
+2026-10-01,2026,10,31055900,"Outros adubos/fertilizantes minerais químicos, com nitrogênio e fósforo",3105,121105.613,52384476,56096174
 2026-10-01,2026,10,31056000,"Adubos (fertilizantes) minerais ou químicos, que contenham os dois elementos fertilizantes: fósforo e potássio",3105,716.918,1592699,1648600
 2026-10-01,2026,10,31059011,"Nitrato de sódio potássico, com teor de nitrogênio (azoto) não superior a 15 %, em peso, e de óxido de potássio (K2O) não superior a 15 %, em peso",3105,9.033,27170,27719
-2026-10-01,2026,10,31059090,Outros adubos/fertilizantes minerais químicos com nitrogênio e potássio,3105,4157.688,7258489,7541073
+2026-10-01,2026,10,31059090,Outros adubos/fertilizantes minerais químicos com nitrogênio e potássio,3105,4157.688,7258488,7541073
+2026-11-01,2026,11,31010000,"Adubos (fertilizantes) de origem animal ou vegetal, mesmo misturados entre si ou tratados quimicamente; adubos (fertilizantes) resultantes da mistura ou do tratamento químico de produtos de origem animal ou vegetal",3101,1126.058,3023829,3141232
+2026-11-01,2026,11,31021010,"Ureia, mesmo em solução aquosa, com teor de nitrogênio (azoto) superior a 45 %, em peso, calculado sobre o produto anidro no estado seco",3102,837466.778,358358698,396004602
+2026-11-01,2026,11,31022100,Sulfato de amônio,3102,1147841.761,236820571,263553415
+2026-11-01,2026,11,31022910,Sulfonitrato de amônio,3102,96,42911,46527
+2026-11-01,2026,11,31023000,"Nitrato de amônio, mesmo em solução aquosa",3102,110865.924,36909808,43101092
+2026-11-01,2026,11,31024000,Misturas de nitrato de amônio com carbonato de cálcio ou com outras matérias inorgânicas desprovidas de poder fertilizante,3102,14000,4360000,5002249
+2026-11-01,2026,11,31025011,"Nitrato de sódio, natural, com teor de nitrogênio (azoto) não superior a 16,3 %, em peso",3102,98,72249,100599
+2026-11-01,2026,11,31025090,Outros nitratos de sódio,3102,175,112006,141613
+2026-11-01,2026,11,31026000,Sais duplos e misturas de nitrato de cálcio e nitrato de amônio,3102,6664.25,1378364,1697203
+2026-11-01,2026,11,31028000,Misturas de ureia com nitrato de amônio em soluções aquosas ou amoniacais,3102,3015.738,841391,1086643
+2026-11-01,2026,11,31029000,"Outros adubos ou fertilizantes minerais/químicos, nitrogenados, incluindo as misturas não mencionadas nas subposições precedentes",3102,15210.886,5739310,6520522
+2026-11-01,2026,11,31031100,"Superfosfatos, que contenham, em peso, 35 % ou mais de pentóxido de difósforo (P2O5)",3103,55138.268,33909073,35384997
+2026-11-01,2026,11,31031900,Outros superfosfatos,3103,79335.478,17184660,19541456
+2026-11-01,2026,11,31039090,"Outros adubos ou fertilizantes minerais/químicos, fosfatados",3103,31250.768,6376173,7216927
+2026-11-01,2026,11,31042010,"Cloreto de potássio, com teor de óxido de potássio (K2O) não superior a 60 %, em peso",3104,12400,3864708,4591348
+2026-11-01,2026,11,31042090,Outros cloretos de potássio,3104,734472.731,238023400,273820926
+2026-11-01,2026,11,31043010,"Sulfato de potássio, com teor de óxido de potássio (K2O) não superior a 52 %, em peso",3104,505.4,411712,432117
+2026-11-01,2026,11,31043090,Outros sulfatos de potássio,3104,0.068,285,313
+2026-11-01,2026,11,31049090,"Outros adubos ou fertilizantes minerais/químicos, potássicos",3104,5027.267,1425693,1548140
+2026-11-01,2026,11,31051000,"Produtos do presente Capítulo (adubos ou fertilizantes) apresentados em tabletes ou formas semelhantes, ou ainda em embalagens com peso bruto não superior a 10 kg",3105,1000.893,4067579,4132615
+2026-11-01,2026,11,31052000,"Adubos (fertilizantes) minerais ou químicos, que contenham os três elementos fertilizantes: nitrogênio (azoto), fósforo e potássio",3105,161910.343,73041713,81903384
+2026-11-01,2026,11,31053000,Hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal),3105,7699.47,5888293,6169370
+2026-11-01,2026,11,31054000,"Diidrogeno-ortofosfato de amônio (fosfato monoamônico ou monoamoniacal), mesmo misturado com hidrogeno-ortofosfato de diamônio (fosfato diamônico ou diamoniacal)",3105,188889.382,151869282,161784341
+2026-11-01,2026,11,31055100,Adubos ou fertilizantes que contenham nitratos e fosfatos,3105,2254,828841,965329
+2026-11-01,2026,11,31055900,"Outros adubos/fertilizantes minerais químicos, com nitrogênio e fósforo",3105,114556.858,52319020,56532283
+2026-11-01,2026,11,31056000,"Adubos (fertilizantes) minerais ou químicos, que contenham os dois elementos fertilizantes: fósforo e potássio",3105,406.871,893408,910262
+2026-11-01,2026,11,31059011,"Nitrato de sódio potássico, com teor de nitrogênio (azoto) não superior a 15 %, em peso, e de óxido de potássio (K2O) não superior a 15 %, em peso",3105,11.25,44250,45270
+2026-11-01,2026,11,31059090,Outros adubos/fertilizantes minerais químicos com nitrogênio e potássio,3105,16615.427,11681318,12683303

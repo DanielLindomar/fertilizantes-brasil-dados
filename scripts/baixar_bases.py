@@ -8,8 +8,10 @@ Uso (a partir de qualquer pasta):
     python baixar_bases.py                      # todas as fontes
     python baixar_bases.py --fontes sidra,bcb   # só algumas
     python baixar_bases.py --data 2026-11-19    # força o nome da pasta de versão
+    python baixar_bases.py --so-novos           # FAOSTAT e SIDRA: pula o que não mudou na fonte
 
-Fontes disponíveis: faostat, anda, ipeadata, sidra, comex, bcb, bancomundial, documentos
+Fontes disponíveis: faostat, anda, ipeadata, sidra, comex, comex_portos, bcb,
+bancomundial, documentos, malhas
 
 Convenções
 - dados/brutos/<fonte>/<AAAA-MM-DD>/  : arquivos como vieram da fonte. Para APIs,
@@ -21,7 +23,7 @@ Convenções
 
 Requer Python 3.9+ e, para o tratamento de PDFs e planilhas, pdfplumber e openpyxl.
 """
-import argparse, csv, datetime, hashlib, io, json, os, re, sys, time, urllib.parse, urllib.request, zipfile
+import argparse, csv, datetime, hashlib, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # .../dados
 UA = {"User-Agent": "Mozilla/5.0 (compatible; dados-pesquisa-fertilizantes/1.0)"}
@@ -29,6 +31,7 @@ MANIFESTO = os.path.join(BASE, "MANIFESTO.csv")
 MAN_COLS = ["id_catalogo", "fonte", "arquivo", "descricao", "origem", "data_download", "bytes", "sha256", "linhas", "observacao"]
 REGISTROS = []
 HOJE = datetime.date.today().isoformat()
+SO_NOVOS = False  # --so-novos: não baixa de novo o que a fonte não atualizou desde a última versão
 
 UFS = [11, 12, 13, 14, 15, 16, 17, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 35, 41, 42, 43, 50, 51, 52, 53]
 
@@ -52,6 +55,13 @@ def baixar(url, data=None, headers=None, tentativas=4, espera=3, timeout=300):
                 raise
             log(f"  tentativa {t} falhou ({e!r:.120}); repetindo")
             time.sleep(espera * t)
+
+
+def manifesto_atual():
+    if not os.path.exists(MANIFESTO):
+        return []
+    with open(MANIFESTO, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
 
 
 def pasta(tipo, fonte):
@@ -89,10 +99,7 @@ def salvar_csv(caminho, cabecalho, linhas):
 
 
 def gravar_manifesto():
-    antigos = []
-    if os.path.exists(MANIFESTO):
-        with open(MANIFESTO, encoding="utf-8") as f:
-            antigos = list(csv.DictReader(f))
+    antigos = manifesto_atual()
     novos = {r["arquivo"] for r in REGISTROS}
     todos = [r for r in antigos if r["arquivo"] not in novos] + REGISTROS
     todos.sort(key=lambda r: (r["fonte"], r["arquivo"]))
@@ -111,9 +118,16 @@ def faostat():
     log("FAOSTAT")
     cat = json.loads(baixar("https://bulks-faostat.fao.org/production/datasets_E.json").decode("utf-8"))
     ds = {d["DatasetCode"]: d for d in cat["Datasets"]["Dataset"]}
+    codigos = list(FAO)
+    if SO_NOVOS:
+        ja = {r["descricao"] for r in manifesto_atual() if r["fonte"] == "faostat"}
+        codigos = [c for c in FAO if not any(x.startswith(f"FAOSTAT {c} ") and f"atualização {ds[c].get('DateUpdate', '')[:10]}" in x for x in ja)]
+        log("  sem atualização na fonte: " + (", ".join(c for c in FAO if c not in codigos) or "nenhuma"))
+        if not codigos:
+            return
     pb, pt = pasta("brutos", "faostat"), pasta("tratados", "faostat")
-    for code, idc in FAO.items():
-        d = ds[code]
+    for code in codigos:
+        idc, d = FAO[code], ds[code]
         url = d["FileLocation"]
         nome = url.rsplit("/", 1)[-1]
         log(f"  {code}: {nome}")
@@ -264,11 +278,34 @@ def _sidra_consulta(tab, nivel, var, cls, per):
     return f"https://apisidra.ibge.gov.br/values/{caminho}?formato=json"
 
 
+def _sidra_modificada(tab):
+    """Data (AAAA-MM-DD) da última modificação de uma tabela no SIDRA."""
+    ps = json.loads(baixar(f"https://servicodados.ibge.gov.br/api/v3/agregados/{tab}/periodos").decode("utf-8"))
+    datas = [p["modificacao"] for p in ps]
+    return max("-".join(reversed(x.split("/"))) if "/" in x else x[:10] for x in datas)
+
+
 def sidra():
     log("IBGE/SIDRA")
+    alvo, dic = SIDRA, {}
+    if SO_NOVOS:
+        man = [r for r in manifesto_atual() if r["fonte"] == "ibge_sidra"]
+        baixada = {}
+        for r in man:
+            nome = r["arquivo"].rsplit("/", 1)[-1][:-4]
+            baixada[nome] = max(baixada.get(nome, ""), r["data_download"])
+        mod = {t: _sidra_modificada(t) for t in sorted({x[1] for x in SIDRA})}
+        # igual conta como nova: a tabela pode ter mudado no mesmo dia, depois do download
+        alvo = [x for x in SIDRA if mod[x[1]] >= baixada.get(x[2], "")]
+        log("  tabelas atualizadas na fonte: " + (", ".join(sorted({str(x[1]) for x in alvo})) or "nenhuma"))
+        if not alvo:
+            return
+        ant = [r["arquivo"] for r in man if r["arquivo"].endswith("/sidra_dicionario.csv")]
+        if ant:  # o dicionário novo herda os códigos das tabelas que não foram baixadas agora
+            with open(os.path.join(BASE, sorted(ant)[-1]), encoding="utf-8") as f:
+                dic = {(int(r["tabela"]), r["dimensao"], r["codigo"]): r["nome"] for r in csv.DictReader(f)}
     pb = pasta("brutos", "ibge_sidra")
-    dic = {}
-    for idc, tab, arq, niveis, var, cls, pers in SIDRA:
+    for idc, tab, arq, niveis, var, cls, pers in alvo:
         rows, cab = [], None
         consultas = [_sidra_consulta(tab, n, var, cls, p) for n in niveis for p in pers]
         for url in consultas:
@@ -375,6 +412,28 @@ def comex():
         registrar("B06", "comex_stat", cam, f"Tabela auxiliar do Comex Stat: {tab}", f"{COMEX_API}/tables/{tab}", n)
 
 
+def comex_portos():
+    """Importação do capítulo 31 por porto de entrada (URF), origem, UF do produto e posição, anual."""
+    log("Comex Stat: portos de entrada")
+    pb = pasta("brutos", "comex_stat")
+    upd = json.loads(baixar(f"{COMEX_API}/general/dates/updated").decode("utf-8"))["data"]
+    ano_fim, mes_fim = int(upd["year"]), int(upd["monthNumber"])
+    cab, rows = ["year", "headingCode", "country", "state", "urf", "metricFOB", "metricKG"], []
+    for ano in range(1997, ano_fim + 1):
+        fim = f"{ano}-{mes_fim:02d}" if ano == ano_fim else f"{ano}-12"
+        body = {"flow": "import", "monthDetail": False, "period": {"from": f"{ano}-01", "to": fim},
+                "filters": [{"filter": "chapter", "values": ["31"]}],
+                "details": ["heading", "country", "state", "urf"], "metrics": ["metricFOB", "metricKG"]}
+        rows += [[x.get(k) for k in cab] for x in _comex_post("general", body)]
+        time.sleep(1.5)
+    cam = os.path.join(pb, f"comex_importacao_cap31_porto_pais_uf_anual_1997_{ano_fim}.csv")
+    n = salvar_csv(cam, cab, rows)
+    registrar("B06", "comex_stat", cam, f"Importação do capítulo 31 por posição, país de origem, UF do produto e porto de entrada (URF), anual, 1997 a {ano_fim}-{mes_fim:02d}",
+              f"POST {COMEX_API}/general (uma consulta por ano)", n,
+              "URF: unidade da Receita Federal onde a mercadoria foi desembaraçada; em geral, o porto de entrada.")
+    log(f"  portos: {n} linhas")
+
+
 # ----------------------------------------------------------------- Banco Central (SGS)
 BCB = {11752: "Índice da taxa de câmbio real efetiva (IPCA) - Jun/1994=100",
        11753: "Índice da taxa de câmbio real (IPCA) - Jun/1994=100 - Dólar americano",
@@ -389,21 +448,28 @@ def bcb():
     rows = []
     hoje = datetime.date.today()
     for cod, nome in BCB.items():
-        ini = datetime.date(1980, 1, 1)
+        ini, serie = datetime.date(1980, 1, 1), {}  # por data: as janelas podem se sobrepor em alguns dias
         while ini <= hoje:
             fim = min(datetime.date(ini.year + 9, 12, 31), hoje)
-            url = (f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{cod}/dados?formato=json"
-                   f"&dataInicial={ini:%d/%m/%Y}&dataFinal={fim:%d/%m/%Y}")
-            try:
-                d = json.loads(baixar(url, tentativas=3).decode("utf-8"))
-            except Exception:  # janela sem dados devolve 404
-                d = []
+            for folga in range(4):  # a API às vezes prende um endereço em 304; começar a janela um dia antes muda o endereço
+                url = (f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{cod}/dados?formato=json"
+                       f"&dataInicial={ini - datetime.timedelta(days=folga):%d/%m/%Y}&dataFinal={fim:%d/%m/%Y}")
+                try:
+                    d = json.loads(baixar(url, tentativas=2).decode("utf-8"))
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code == 404:  # só o 404 quer dizer "janela sem dados"
+                        d = []
+                        break
+                    if folga == 3:  # outro erro interrompe, para não gravar a série pela metade
+                        raise
             if isinstance(d, list):
                 for x in d:
                     dd, mm, aa = x["data"].split("/")
-                    rows.append([cod, nome, f"{aa}-{mm}-{dd}", x["valor"]])
+                    serie[f"{aa}-{mm}-{dd}"] = x["valor"]
             ini = datetime.date(ini.year + 10, 1, 1)
             time.sleep(0.5)
+        rows += [[cod, nome, data, serie[data]] for data in sorted(serie)]
     cam = os.path.join(pb, "bcb_sgs_cambio.csv")
     n = salvar_csv(cam, ["serie", "nome", "data", "valor"], rows)
     registrar("G04", "bcb_sgs", cam, "Câmbio real efetivo (11752), real bilateral (11753) e dólar comercial (1, 3696, 3698)",
@@ -440,7 +506,7 @@ def bancomundial():
         camt = os.path.join(pt, "pinksheet_fertilizantes_gas_graos_mensal.csv")
         n = salvar_csv(camt, cab, dados)
         registrar("G01", "banco_mundial", camt, "Pink Sheet mensal: ureia, DAP, TSP, KCl, rocha fosfática, gás natural, soja e milho",
-                  mensal, n, "KCl: FOB Vancouver até 2019-12, CFR Brasil a partir de 2020-01. Ureia: FOB Mar Negro até 2022-02, FOB Oriente Médio a partir de 2022-03.")
+                  os.path.relpath(mensal, BASE).replace("\\", "/"), n, "KCl: FOB Vancouver até 2019-12, CFR Brasil a partir de 2020-01. Ureia: FOB Mar Negro até 2022-02, FOB Oriente Médio a partir de 2022-03.")
 
 
 # ----------------------------------------------------------------- Documentos (PDF)
@@ -477,17 +543,36 @@ def documentos():
                     os.rmdir(os.path.dirname(pb))
 
 
-FONTES = {"faostat": faostat, "anda": anda, "ipeadata": ipeadata, "sidra": sidra, "comex": comex,
-          "bcb": bcb, "bancomundial": bancomundial, "documentos": documentos}
+# ----------------------------------------------------------------- malhas dos mapas do site
+def malhas():
+    log("Malhas (IBGE e Natural Earth)")
+    pb = pasta("brutos", "malhas")
+    for arq, url, desc, obs in (
+        ("ibge_municipios_2022_intermediaria.topo.json",
+         "https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?periodo=2022&intrarregiao=municipio&qualidade=intermediaria&formato=application/json",
+         "Malha municipal do Brasil de 2022 em TopoJSON, qualidade intermediária (códigos de 7 dígitos)", "API de malhas do IBGE, v3."),
+        ("naturalearth_110m_paises.geojson",
+         "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson",
+         "Contorno dos países, 1:110 milhões, Natural Earth 5.1.2", "Domínio público."),
+    ):
+        cam = os.path.join(pb, arq)
+        salvar_bytes(cam, baixar(url))
+        registrar("", "malhas", cam, desc, url, "", obs)
+        log(f"  {arq}")
+
+
+FONTES = {"faostat": faostat, "anda": anda, "ipeadata": ipeadata, "sidra": sidra, "comex": comex, "comex_portos": comex_portos,
+          "bcb": bcb, "bancomundial": bancomundial, "documentos": documentos, "malhas": malhas}
 
 
 def main():
-    global HOJE
+    global HOJE, SO_NOVOS
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--fontes", default=",".join(FONTES))
     ap.add_argument("--data", default=HOJE, help="nome da pasta de versão (AAAA-MM-DD)")
+    ap.add_argument("--so-novos", action="store_true", help="FAOSTAT e SIDRA: baixa só o que a fonte atualizou desde a última versão")
     a = ap.parse_args()
-    HOJE = a.data
+    HOJE, SO_NOVOS = a.data, a.so_novos
     falhas = []
     for f in [x.strip() for x in a.fontes.split(",") if x.strip()]:
         try:

@@ -5890,206 +5890,211 @@ ano,pais,grupo_sh4,grupo,importacao_t,importacao_fob_usd,participacao_pct,ano_pa
 2025,Singapura,3105,"NPK, MAP, DAP e outros mistos",0.734,2518,0,0,NCM
 2025,Ucrânia,3105,"NPK, MAP, DAP e outros mistos",0.088,3603,0,0,NCM
 2025,Suíça,3105,"NPK, MAP, DAP e outros mistos",0.003,910,0,0,NCM
-2026,Rússia,31,Capítulo 31 (total),7105182.965,3055529080,21.731,1,NCM
-2026,China,31,Capítulo 31 (total),6638940.312,1578437832,20.305,1,NCM
-2026,Canadá,31,Capítulo 31 (total),4603262.871,1589194914,14.079,1,NCM
-2026,Marrocos,31,Capítulo 31 (total),2305941.028,1420438798,7.053,1,NCM
-2026,Turcomenistão,31,Capítulo 31 (total),2012951.488,679166147,6.157,1,NCM
-2026,Israel,31,Capítulo 31 (total),1529605.551,536571222,4.678,1,NCM
-2026,Egito,31,Capítulo 31 (total),1284349.321,356751867,3.928,1,NCM
-2026,Nigéria,31,Capítulo 31 (total),1115459.43,542198563,3.412,1,NCM
-2026,Estados Unidos,31,Capítulo 31 (total),961518.623,626010468,2.941,1,NCM
-2026,Alemanha,31,Capítulo 31 (total),620112.587,241493972,1.897,1,NCM
-2026,Omã,31,Capítulo 31 (total),528446.358,220896197,1.616,1,NCM
-2026,Noruega,31,Capítulo 31 (total),513461.266,185905926,1.57,1,NCM
-2026,Arábia Saudita,31,Capítulo 31 (total),424942.297,334821060,1.3,1,NCM
-2026,Países Baixos (Holanda),31,Capítulo 31 (total),404909.699,151009226,1.238,1,NCM
-2026,Venezuela,31,Capítulo 31 (total),332926.512,148421746,1.018,1,NCM
-2026,Argélia,31,Capítulo 31 (total),315335.338,145459709,0.964,1,NCM
-2026,Índia,31,Capítulo 31 (total),291441.788,72663464,0.891,1,NCM
-2026,Catar,31,Capítulo 31 (total),227403.269,97219192,0.696,1,NCM
-2026,Bolívia,31,Capítulo 31 (total),221178.512,92453377,0.676,1,NCM
-2026,Cazaquistão,31,Capítulo 31 (total),203150.617,124777590,0.621,1,NCM
-2026,Espanha,31,Capítulo 31 (total),160874.031,73689528,0.492,1,NCM
-2026,Uzbequistão,31,Capítulo 31 (total),154226.978,66964823,0.472,1,NCM
-2026,Emirados Árabes Unidos,31,Capítulo 31 (total),143670.61,54141585,0.439,1,NCM
-2026,Jordânia,31,Capítulo 31 (total),116423.286,42206916,0.356,1,NCM
-2026,Reino Unido,31,Capítulo 31 (total),92111.911,19159746,0.282,1,NCM
-2026,Finlândia,31,Capítulo 31 (total),89592.223,47858764,0.274,1,NCM
-2026,Irã,31,Capítulo 31 (total),62721.7,21570990,0.192,1,NCM
-2026,Barein,31,Capítulo 31 (total),49777.543,20093507,0.152,1,NCM
-2026,Senegal,31,Capítulo 31 (total),34679.961,3307684,0.106,1,NCM
-2026,Polônia,31,Capítulo 31 (total),29378.91,21147174,0.09,1,NCM
-2026,Bulgária,31,Capítulo 31 (total),27000,13006980,0.083,1,NCM
-2026,Chile,31,Capítulo 31 (total),24048.566,23576435,0.074,1,NCM
-2026,Suécia,31,Capítulo 31 (total),23506.934,12398318,0.072,1,NCM
-2026,Turquia,31,Capítulo 31 (total),12731.271,11861253,0.039,1,NCM
-2026,Bélgica,31,Capítulo 31 (total),7341.025,6009325,0.022,1,NCM
-2026,França,31,Capítulo 31 (total),5515.296,5419559,0.017,1,NCM
-2026,"Tcheca, República",31,Capítulo 31 (total),4914.725,1696180,0.015,1,NCM
-2026,Hong Kong,31,Capítulo 31 (total),4782.62,2212523,0.015,1,NCM
-2026,México,31,Capítulo 31 (total),3351.201,11010853,0.01,1,NCM
-2026,Itália,31,Capítulo 31 (total),3196.638,8098525,0.01,1,NCM
-2026,Portugal,31,Capítulo 31 (total),1356.5,950822,0.004,1,NCM
-2026,Singapura,31,Capítulo 31 (total),1242,487646,0.004,1,NCM
-2026,Suíça,31,Capítulo 31 (total),771.005,412744,0.002,1,NCM
-2026,Irlanda,31,Capítulo 31 (total),535.248,2834076,0.002,1,NCM
-2026,Paraguai,31,Capítulo 31 (total),300.399,1519192,0.001,1,NCM
+2026,China,31,Capítulo 31 (total),7972205.319,1871745734,21.981,1,NCM
+2026,Rússia,31,Capítulo 31 (total),7862842.435,3373602907,21.68,1,NCM
+2026,Canadá,31,Capítulo 31 (total),4897402.123,1686386828,13.503,1,NCM
+2026,Marrocos,31,Capítulo 31 (total),2409063.421,1476794740,6.642,1,NCM
+2026,Turcomenistão,31,Capítulo 31 (total),2110941.941,709587030,5.82,1,NCM
+2026,Israel,31,Capítulo 31 (total),1609552.278,564755755,4.438,1,NCM
+2026,Nigéria,31,Capítulo 31 (total),1413642.172,676123060,3.898,1,NCM
+2026,Egito,31,Capítulo 31 (total),1348696.748,370368089,3.719,1,NCM
+2026,Estados Unidos,31,Capítulo 31 (total),1018671.18,665977263,2.809,1,NCM
+2026,Alemanha,31,Capítulo 31 (total),674396.754,260929803,1.859,1,NCM
+2026,Omã,31,Capítulo 31 (total),634594.392,269640882,1.75,1,NCM
+2026,Noruega,31,Capítulo 31 (total),587515.801,217710009,1.62,1,NCM
+2026,Arábia Saudita,31,Capítulo 31 (total),464927.471,366708347,1.282,1,NCM
+2026,Países Baixos (Holanda),31,Capítulo 31 (total),434702.085,161137864,1.199,1,NCM
+2026,Venezuela,31,Capítulo 31 (total),359107.495,159457811,0.99,1,NCM
+2026,Argélia,31,Capítulo 31 (total),315338.811,145461289,0.869,1,NCM
+2026,Índia,31,Capítulo 31 (total),291494.828,72756134,0.804,1,NCM
+2026,Catar,31,Capítulo 31 (total),286308.509,119898250,0.789,1,NCM
+2026,Bolívia,31,Capítulo 31 (total),225578.512,94377696,0.622,1,NCM
+2026,Cazaquistão,31,Capítulo 31 (total),209150.617,128601270,0.577,1,NCM
+2026,Emirados Árabes Unidos,31,Capítulo 31 (total),196670.934,75041224,0.542,1,NCM
+2026,Espanha,31,Capítulo 31 (total),162045.288,75997904,0.447,1,NCM
+2026,Uzbequistão,31,Capítulo 31 (total),154239.132,66969898,0.425,1,NCM
+2026,Jordânia,31,Capítulo 31 (total),116426.358,42208016,0.321,1,NCM
+2026,Finlândia,31,Capítulo 31 (total),104461.683,54811633,0.288,1,NCM
+2026,Reino Unido,31,Capítulo 31 (total),92156.676,19552517,0.254,1,NCM
+2026,Irã,31,Capítulo 31 (total),62721.7,21570990,0.173,1,NCM
+2026,Barein,31,Capítulo 31 (total),49777.543,20093507,0.137,1,NCM
+2026,Senegal,31,Capítulo 31 (total),34679.961,3307684,0.096,1,NCM
+2026,Polônia,31,Capítulo 31 (total),29972.915,22257680,0.083,1,NCM
+2026,Bulgária,31,Capítulo 31 (total),27000,13006980,0.074,1,NCM
+2026,Chile,31,Capítulo 31 (total),25869.164,26931548,0.071,1,NCM
+2026,Suécia,31,Capítulo 31 (total),23506.934,12398318,0.065,1,NCM
+2026,Singapura,31,Capítulo 31 (total),13380,2887226,0.037,1,NCM
+2026,Turquia,31,Capítulo 31 (total),12747.735,11914924,0.035,1,NCM
+2026,Bélgica,31,Capítulo 31 (total),8213.825,6635458,0.023,1,NCM
+2026,França,31,Capítulo 31 (total),5645.678,5637359,0.016,1,NCM
+2026,"Tcheca, República",31,Capítulo 31 (total),4917.8,1731973,0.014,1,NCM
+2026,Hong Kong,31,Capítulo 31 (total),4782.62,2212523,0.013,1,NCM
+2026,México,31,Capítulo 31 (total),4095.402,13300209,0.011,1,NCM
+2026,Itália,31,Capítulo 31 (total),3921.787,9479384,0.011,1,NCM
+2026,Portugal,31,Capítulo 31 (total),1666.7,1147782,0.005,1,NCM
+2026,Suíça,31,Capítulo 31 (total),771.005,412888,0.002,1,NCM
+2026,Irlanda,31,Capítulo 31 (total),649.51,3449529,0.002,1,NCM
+2026,Paraguai,31,Capítulo 31 (total),338.25,1724928,0.001,1,NCM
 2026,Austrália,31,Capítulo 31 (total),270.95,546070,0.001,1,NCM
+2026,África do Sul,31,Capítulo 31 (total),148.773,363642,0,1,NCM
 2026,Lituânia,31,Capítulo 31 (total),144,146370,0,1,NCM
 2026,Argentina,31,Capítulo 31 (total),135.42,608707,0,1,NCM
-2026,África do Sul,31,Capítulo 31 (total),118.227,275499,0,1,NCM
-2026,Costa Rica,31,Capítulo 31 (total),98.013,294425,0,1,NCM
-2026,Peru,31,Capítulo 31 (total),89.068,390217,0,1,NCM
+2026,Costa Rica,31,Capítulo 31 (total),119.529,359786,0,1,NCM
+2026,Peru,31,Capítulo 31 (total),111.118,477667,0,1,NCM
+2026,Uruguai,31,Capítulo 31 (total),99.214,249812,0,1,NCM
 2026,Vietnã,31,Capítulo 31 (total),85.216,76414,0,1,NCM
 2026,Tailândia,31,Capítulo 31 (total),54,22410,0,1,NCM
-2026,Uruguai,31,Capítulo 31 (total),51.214,124054,0,1,NCM
+2026,Grécia,31,Capítulo 31 (total),53.672,379622,0,1,NCM
 2026,Coreia do Sul,31,Capítulo 31 (total),47.836,12268,0,1,NCM
-2026,Grécia,31,Capítulo 31 (total),24.68,45619,0,1,NCM
 2026,Belarus,31,Capítulo 31 (total),22.55,13055,0,1,NCM
+2026,Brasil,31,Capítulo 31 (total),21.274,172375,0,1,NCM
 2026,Japão,31,Capítulo 31 (total),11.561,634334,0,1,NCM
 2026,Eslovênia,31,Capítulo 31 (total),6.15,193518,0,1,NCM
 2026,Ucrânia,31,Capítulo 31 (total),1.021,6451,0,1,NCM
 2026,Taiwan (Formosa),31,Capítulo 31 (total),0.244,1080,0,1,NCM
 2026,Geórgia,31,Capítulo 31 (total),0.1,175,0,1,NCM
-2026,Itália,3101,Orgânicos (origem animal ou vegetal),1571.49,2494757,28.08,1,NCM
-2026,China,3101,Orgânicos (origem animal ou vegetal),868.57,1288375,15.52,1,NCM
-2026,Portugal,3101,Orgânicos (origem animal ou vegetal),503.52,280475,8.997,1,NCM
-2026,Alemanha,3101,Orgânicos (origem animal ou vegetal),498.8,1288433,8.913,1,NCM
-2026,Chile,3101,Orgânicos (origem animal ou vegetal),448.312,747191,8.01,1,NCM
-2026,Canadá,3101,Orgânicos (origem animal ou vegetal),420.224,1960634,7.509,1,NCM
-2026,Estados Unidos,3101,Orgânicos (origem animal ou vegetal),262.5,549636,4.69,1,NCM
-2026,Espanha,3101,Orgânicos (origem animal ou vegetal),260.409,1071095,4.653,1,NCM
-2026,França,3101,Orgânicos (origem animal ou vegetal),206.64,279421,3.692,1,NCM
-2026,Índia,3101,Orgânicos (origem animal ou vegetal),184.7,163035,3.3,1,NCM
-2026,Austrália,3101,Orgânicos (origem animal ou vegetal),159.23,275906,2.845,1,NCM
-2026,Irlanda,3101,Orgânicos (origem animal ou vegetal),147.653,781022,2.638,1,NCM
-2026,Hong Kong,3101,Orgânicos (origem animal ou vegetal),25,16265,0.447,1,NCM
-2026,Belarus,3101,Orgânicos (origem animal ou vegetal),22.55,13055,0.403,1,NCM
-2026,Peru,3101,Orgânicos (origem animal ou vegetal),7.304,63468,0.131,1,NCM
-2026,Eslovênia,3101,Orgânicos (origem animal ou vegetal),6.1,193420,0.109,1,NCM
-2026,Japão,3101,Orgânicos (origem animal ou vegetal),2.176,7906,0.039,1,NCM
-2026,México,3101,Orgânicos (origem animal ou vegetal),0.416,41600,0.007,1,NCM
-2026,Vietnã,3101,Orgânicos (origem animal ou vegetal),0.38,178,0.007,1,NCM
-2026,Países Baixos (Holanda),3101,Orgânicos (origem animal ou vegetal),0.346,15566,0.006,1,NCM
+2026,Malásia,31,Capítulo 31 (total),0.002,12,0,1,NCM
+2026,Itália,3101,Orgânicos (origem animal ou vegetal),1984.459,3103976,29.519,1,NCM
+2026,China,3101,Orgânicos (origem animal ou vegetal),926.47,1395269,13.781,1,NCM
+2026,Canadá,3101,Orgânicos (origem animal ou vegetal),739.408,3467918,10.999,1,NCM
+2026,Alemanha,3101,Orgânicos (origem animal ou vegetal),613.28,1574555,9.123,1,NCM
+2026,Portugal,3101,Orgânicos (origem animal ou vegetal),503.52,280475,7.49,1,NCM
+2026,Chile,3101,Orgânicos (origem animal ou vegetal),477.3,797434,7.1,1,NCM
+2026,Estados Unidos,3101,Orgânicos (origem animal ou vegetal),348.12,759871,5.178,1,NCM
+2026,Espanha,3101,Orgânicos (origem animal ou vegetal),314.703,1185753,4.681,1,NCM
+2026,Índia,3101,Orgânicos (origem animal ou vegetal),214.7,201013,3.194,1,NCM
+2026,França,3101,Orgânicos (origem animal ou vegetal),206.64,279420,3.074,1,NCM
+2026,Irlanda,3101,Orgânicos (origem animal ou vegetal),169.937,880547,2.528,1,NCM
+2026,Austrália,3101,Orgânicos (origem animal ou vegetal),159.23,275906,2.369,1,NCM
+2026,Hong Kong,3101,Orgânicos (origem animal ou vegetal),25,16265,0.372,1,NCM
+2026,Belarus,3101,Orgânicos (origem animal ou vegetal),22.55,13055,0.335,1,NCM
+2026,Peru,3101,Orgânicos (origem animal ou vegetal),7.304,63468,0.109,1,NCM
+2026,Eslovênia,3101,Orgânicos (origem animal ou vegetal),6.1,193420,0.091,1,NCM
+2026,Japão,3101,Orgânicos (origem animal ou vegetal),2.176,7906,0.032,1,NCM
+2026,Países Baixos (Holanda),3101,Orgânicos (origem animal ou vegetal),0.685,17237,0.01,1,NCM
+2026,México,3101,Orgânicos (origem animal ou vegetal),0.416,41600,0.006,1,NCM
+2026,Vietnã,3101,Orgânicos (origem animal ou vegetal),0.38,178,0.006,1,NCM
 2026,Taiwan (Formosa),3101,Orgânicos (origem animal ou vegetal),0.244,1080,0.004,1,NCM
-2026,China,3102,Nitrogenados,5249675.091,1079888219,47.749,1,NCM
-2026,Rússia,3102,Nitrogenados,1748337.711,685356700,15.902,1,NCM
-2026,Nigéria,3102,Nitrogenados,1115459.43,542198563,10.146,1,NCM
-2026,Omã,3102,Nitrogenados,528446.358,220896197,4.806,1,NCM
-2026,Países Baixos (Holanda),3102,Nitrogenados,386510.997,144891043,3.516,1,NCM
-2026,Venezuela,3102,Nitrogenados,332926.512,148421746,3.028,1,NCM
-2026,Argélia,3102,Nitrogenados,315335.338,145459709,2.868,1,NCM
-2026,Catar,3102,Nitrogenados,227403.269,97219192,2.068,1,NCM
-2026,Bolívia,3102,Nitrogenados,215180.512,90753211,1.957,1,NCM
-2026,Noruega,3102,Nitrogenados,201916.708,39591651,1.837,1,NCM
-2026,Uzbequistão,3102,Nitrogenados,151065.174,65010349,1.374,1,NCM
-2026,Emirados Árabes Unidos,3102,Nitrogenados,143670.61,54141585,1.307,1,NCM
-2026,Alemanha,3102,Nitrogenados,77335.291,39706057,0.703,1,NCM
-2026,Estados Unidos,3102,Nitrogenados,72008.939,25190128,0.655,1,NCM
-2026,Irã,3102,Nitrogenados,62721.7,21570990,0.57,1,NCM
-2026,Barein,3102,Nitrogenados,49777.543,20093507,0.453,1,NCM
-2026,Egito,3102,Nitrogenados,32073,15825220,0.292,1,NCM
-2026,Bulgária,3102,Nitrogenados,27000,13006980,0.246,1,NCM
-2026,Suécia,3102,Nitrogenados,19682.4,9749885,0.179,1,NCM
-2026,Arábia Saudita,3102,Nitrogenados,14229.6,6776523,0.129,1,NCM
-2026,"Tcheca, República",3102,Nitrogenados,4904,1625179,0.045,1,NCM
-2026,Hong Kong,3102,Nitrogenados,4757.62,2196258,0.043,1,NCM
-2026,França,3102,Nitrogenados,4010,2256857,0.036,1,NCM
-2026,Espanha,3102,Nitrogenados,2549.206,1342893,0.023,1,NCM
-2026,Chile,3102,Nitrogenados,1950.004,2406066,0.018,1,NCM
-2026,Singapura,3102,Nitrogenados,1242,487646,0.011,1,NCM
-2026,Turcomenistão,3102,Nitrogenados,1087.735,480375,0.01,1,NCM
-2026,Polônia,3102,Nitrogenados,936,619303,0.009,1,NCM
-2026,Bélgica,3102,Nitrogenados,864.001,380750,0.008,1,NCM
-2026,Suíça,3102,Nitrogenados,616,313134,0.006,1,NCM
-2026,Portugal,3102,Nitrogenados,425.06,277043,0.004,1,NCM
-2026,Reino Unido,3102,Nitrogenados,196.02,211805,0.002,1,NCM
+2026,China,3102,Nitrogenados,6498767.365,1345661127,49.349,1,NCM
+2026,Rússia,3102,Nitrogenados,2075353.805,809569046,15.759,1,NCM
+2026,Nigéria,3102,Nitrogenados,1413642.172,676123060,10.735,1,NCM
+2026,Omã,3102,Nitrogenados,634594.392,269640882,4.819,1,NCM
+2026,Países Baixos (Holanda),3102,Nitrogenados,416303.044,155017749,3.161,1,NCM
+2026,Venezuela,3102,Nitrogenados,359107.495,159457811,2.727,1,NCM
+2026,Argélia,3102,Nitrogenados,315338.811,145461289,2.395,1,NCM
+2026,Catar,3102,Nitrogenados,286308.509,119898250,2.174,1,NCM
+2026,Bolívia,3102,Nitrogenados,219580.512,92677530,1.667,1,NCM
+2026,Noruega,3102,Nitrogenados,206399.319,40456536,1.567,1,NCM
+2026,Emirados Árabes Unidos,3102,Nitrogenados,196670.934,75041224,1.493,1,NCM
+2026,Uzbequistão,3102,Nitrogenados,151077.328,65015424,1.147,1,NCM
+2026,Alemanha,3102,Nitrogenados,78373.406,40218970,0.595,1,NCM
+2026,Estados Unidos,3102,Nitrogenados,75062.418,26085240,0.57,1,NCM
+2026,Irã,3102,Nitrogenados,62721.7,21570990,0.476,1,NCM
+2026,Barein,3102,Nitrogenados,49777.543,20093507,0.378,1,NCM
+2026,Egito,3102,Nitrogenados,32073,15825220,0.244,1,NCM
+2026,Bulgária,3102,Nitrogenados,27000,13006980,0.205,1,NCM
+2026,Suécia,3102,Nitrogenados,19682.4,9749885,0.149,1,NCM
+2026,Arábia Saudita,3102,Nitrogenados,14229.6,6776523,0.108,1,NCM
+2026,Singapura,3102,Nitrogenados,13380,2887226,0.102,1,NCM
+2026,"Tcheca, República",3102,Nitrogenados,4904,1625179,0.037,1,NCM
+2026,Hong Kong,3102,Nitrogenados,4757.62,2196258,0.036,1,NCM
+2026,França,3102,Nitrogenados,4010,2256857,0.03,1,NCM
+2026,Espanha,3102,Nitrogenados,3021.009,1577127,0.023,1,NCM
+2026,Chile,3102,Nitrogenados,1970.004,2432685,0.015,1,NCM
+2026,Bélgica,3102,Nitrogenados,1224.001,575538,0.009,1,NCM
+2026,Turcomenistão,3102,Nitrogenados,1087.735,480375,0.008,1,NCM
+2026,Polônia,3102,Nitrogenados,1080,708345,0.008,1,NCM
+2026,Suíça,3102,Nitrogenados,616,313134,0.005,1,NCM
+2026,Portugal,3102,Nitrogenados,461.66,325257,0.004,1,NCM
+2026,Reino Unido,3102,Nitrogenados,196.02,211805,0.001,1,NCM
 2026,Tailândia,3102,Nitrogenados,54,22410,0,1,NCM
-2026,Itália,3102,Nitrogenados,37.792,82654,0,1,NCM
-2026,México,3102,Nitrogenados,18.926,55984,0,1,NCM
+2026,Uruguai,3102,Nitrogenados,48,125758,0,1,NCM
+2026,Itália,3102,Nitrogenados,38.342,84189,0,1,NCM
+2026,México,3102,Nitrogenados,32.45,97722,0,1,NCM
 2026,Peru,3102,Nitrogenados,6.6,11949,0,1,NCM
 2026,Índia,3102,Nitrogenados,5.947,37513,0,1,NCM
 2026,Ucrânia,3102,Nitrogenados,1,5271,0,1,NCM
 2026,Eslovênia,3102,Nitrogenados,0.05,98,0,1,NCM
 2026,Israel,3102,Nitrogenados,0,14001,0,1,NCM
-2026,Marrocos,3103,Fosfatados,1319472.784,793603085,29.593,1,NCM
-2026,Egito,3103,Fosfatados,1246984.318,337377182,27.967,1,NCM
-2026,China,3103,Fosfatados,983501.694,284906945,22.058,1,NCM
-2026,Israel,3103,Fosfatados,516887.23,169620796,11.593,1,NCM
-2026,Índia,3103,Fosfatados,290908.321,71386738,6.525,1,NCM
-2026,Espanha,3103,Fosfatados,55250.927,14102789,1.239,1,NCM
-2026,Polônia,3103,Fosfatados,20006.4,5711827,0.449,1,NCM
-2026,Alemanha,3103,Fosfatados,16990.276,4085457,0.381,1,NCM
-2026,Países Baixos (Holanda),3103,Fosfatados,8571.121,2078162,0.192,1,NCM
+2026,Marrocos,3103,Fosfatados,1359590.132,818378203,29.432,1,NCM
+2026,Egito,3103,Fosfatados,1311331.745,350993404,28.387,1,NCM
+2026,China,3103,Fosfatados,1034751.694,299144163,22.4,1,NCM
+2026,Israel,3103,Fosfatados,521898.583,170827403,11.298,1,NCM
+2026,Índia,3103,Fosfatados,290908.321,71386738,6.298,1,NCM
+2026,Espanha,3103,Fosfatados,55253.173,14112662,1.196,1,NCM
+2026,Polônia,3103,Fosfatados,20006.4,5711827,0.433,1,NCM
+2026,Alemanha,3103,Fosfatados,16990.276,4085457,0.368,1,NCM
+2026,Países Baixos (Holanda),3103,Fosfatados,8571.121,2078162,0.186,1,NCM
 2026,Paraguai,3103,Fosfatados,119.059,385910,0.003,1,NCM
 2026,Itália,3103,Fosfatados,3.675,11160,0,1,NCM
 2026,Uruguai,3103,Fosfatados,0.014,54,0,1,NCM
-2026,Canadá,3104,Potássicos,4601999.992,1584357171,38.221,1,NCM
-2026,Rússia,3104,Potássicos,3607675.335,1212131722,29.962,1,NCM
-2026,Turcomenistão,3104,Potássicos,2011863.753,678685772,16.709,1,NCM
-2026,Israel,3104,Potássicos,983809.452,342151760,8.171,1,NCM
-2026,Alemanha,3104,Potássicos,519973.141,189034384,4.318,1,NCM
-2026,Jordânia,3104,Potássicos,111129.286,37736294,0.923,1,NCM
-2026,Reino Unido,3104,Potássicos,91623.42,17048428,0.761,1,NCM
-2026,Espanha,3104,Potássicos,87506.444,31609723,0.727,1,NCM
-2026,Bélgica,3104,Potássicos,5607.148,3719529,0.047,1,NCM
-2026,Bolívia,3104,Potássicos,5494,1544038,0.046,1,NCM
-2026,Egito,3104,Potássicos,4992.003,3299265,0.041,1,NCM
-2026,Suécia,3104,Potássicos,3724.054,2561371,0.031,1,NCM
-2026,Uzbequistão,3104,Potássicos,3161.804,1954474,0.026,1,NCM
+2026,Canadá,3104,Potássicos,4895593.387,1679345646,38.263,1,NCM
+2026,Rússia,3104,Potássicos,3844304.714,1288435993,30.046,1,NCM
+2026,Turcomenistão,3104,Potássicos,2109854.206,709106655,16.49,1,NCM
+2026,Israel,3104,Potássicos,1056022.998,365801438,8.254,1,NCM
+2026,Alemanha,3104,Potássicos,572924.638,207449976,4.478,1,NCM
+2026,Jordânia,3104,Potássicos,111132.358,37737394,0.869,1,NCM
+2026,Reino Unido,3104,Potássicos,91623.42,17048428,0.716,1,NCM
+2026,Espanha,3104,Potássicos,87520.671,31644182,0.684,1,NCM
+2026,Bélgica,3104,Potássicos,6112.548,4131241,0.048,1,NCM
+2026,Bolívia,3104,Potássicos,5494,1544038,0.043,1,NCM
+2026,Egito,3104,Potássicos,4992.003,3299265,0.039,1,NCM
+2026,Suécia,3104,Potássicos,3724.054,2561371,0.029,1,NCM
+2026,Uzbequistão,3104,Potássicos,3161.804,1954474,0.025,1,NCM
 2026,China,3104,Potássicos,632.59,1117595,0.005,1,NCM
-2026,Estados Unidos,3104,Potássicos,513.203,800692,0.004,1,NCM
+2026,Estados Unidos,3104,Potássicos,517.676,801631,0.004,1,NCM
 2026,Turquia,3104,Potássicos,352,247566,0.003,1,NCM
-2026,França,3104,Potássicos,185.6,195179,0.002,1,NCM
+2026,França,3104,Potássicos,207.56,224744,0.002,1,NCM
 2026,Suíça,3104,Potássicos,155,97937,0.001,1,NCM
 2026,Austrália,3104,Potássicos,111.72,270164,0.001,1,NCM
-2026,Índia,3104,Potássicos,75.701,211607,0.001,1,NCM
+2026,Índia,3104,Potássicos,76.201,212732,0.001,1,NCM
 2026,México,3104,Potássicos,59.609,81702,0,1,NCM
-2026,"Tcheca, República",3104,Potássicos,10.725,71001,0,1,NCM
+2026,"Tcheca, República",3104,Potássicos,13.8,106794,0,1,NCM
 2026,Chile,3104,Potássicos,1.3,2502,0,1,NCM
 2026,Itália,3104,Potássicos,0.201,4016,0,1,NCM
 2026,Geórgia,3104,Potássicos,0.01,8,0,1,NCM
-2026,Rússia,3105,"NPK, MAP, DAP e outros mistos",1749169.919,1158040658,33.661,1,NCM
-2026,Marrocos,3105,"NPK, MAP, DAP e outros mistos",986468.244,626835713,18.984,1,NCM
-2026,Estados Unidos,3105,"NPK, MAP, DAP e outros mistos",888733.981,599470012,17.103,1,NCM
-2026,Arábia Saudita,3105,"NPK, MAP, DAP e outros mistos",410712.697,328044537,7.904,1,NCM
-2026,China,3105,"NPK, MAP, DAP e outros mistos",404262.367,211236698,7.78,1,NCM
-2026,Noruega,3105,"NPK, MAP, DAP e outros mistos",311544.558,146314275,5.995,1,NCM
-2026,Cazaquistão,3105,"NPK, MAP, DAP e outros mistos",203150.617,124777590,3.909,1,NCM
-2026,Finlândia,3105,"NPK, MAP, DAP e outros mistos",89592.223,47858764,1.724,1,NCM
-2026,Senegal,3105,"NPK, MAP, DAP e outros mistos",34679.961,3307684,0.667,1,NCM
-2026,Israel,3105,"NPK, MAP, DAP e outros mistos",28908.869,24784665,0.556,1,NCM
-2026,Chile,3105,"NPK, MAP, DAP e outros mistos",21648.95,20420676,0.417,1,NCM
-2026,Espanha,3105,"NPK, MAP, DAP e outros mistos",15307.045,25563028,0.295,1,NCM
-2026,Turquia,3105,"NPK, MAP, DAP e outros mistos",12379.271,11613687,0.238,1,NCM
-2026,Países Baixos (Holanda),3105,"NPK, MAP, DAP e outros mistos",9827.235,4024455,0.189,1,NCM
-2026,Polônia,3105,"NPK, MAP, DAP e outros mistos",8436.51,14816044,0.162,1,NCM
-2026,Alemanha,3105,"NPK, MAP, DAP e outros mistos",5315.079,7379641,0.102,1,NCM
-2026,Jordânia,3105,"NPK, MAP, DAP e outros mistos",5294,4470622,0.102,1,NCM
-2026,México,3105,"NPK, MAP, DAP e outros mistos",3272.25,10831567,0.063,1,NCM
-2026,Itália,3105,"NPK, MAP, DAP e outros mistos",1583.48,5505938,0.03,1,NCM
-2026,França,3105,"NPK, MAP, DAP e outros mistos",1113.056,2688102,0.021,1,NCM
-2026,Bélgica,3105,"NPK, MAP, DAP e outros mistos",869.876,1909046,0.017,1,NCM
-2026,Canadá,3105,"NPK, MAP, DAP e outros mistos",842.655,2877109,0.016,1,NCM
-2026,Bolívia,3105,"NPK, MAP, DAP e outros mistos",504,156128,0.01,1,NCM
-2026,Portugal,3105,"NPK, MAP, DAP e outros mistos",427.92,393304,0.008,1,NCM
-2026,Irlanda,3105,"NPK, MAP, DAP e outros mistos",387.595,2053054,0.007,1,NCM
-2026,Egito,3105,"NPK, MAP, DAP e outros mistos",300,250200,0.006,1,NCM
-2026,Reino Unido,3105,"NPK, MAP, DAP e outros mistos",292.471,1899513,0.006,1,NCM
-2026,Índia,3105,"NPK, MAP, DAP e outros mistos",267.119,864571,0.005,1,NCM
-2026,Paraguai,3105,"NPK, MAP, DAP e outros mistos",181.34,1133282,0.003,1,NCM
+2026,Rússia,3105,"NPK, MAP, DAP e outros mistos",1943183.916,1275597868,34.22,1,NCM
+2026,Marrocos,3105,"NPK, MAP, DAP e outros mistos",1049473.289,658416537,18.482,1,NCM
+2026,Estados Unidos,3105,"NPK, MAP, DAP e outros mistos",942742.966,638330521,16.602,1,NCM
+2026,Arábia Saudita,3105,"NPK, MAP, DAP e outros mistos",450697.871,359931824,7.937,1,NCM
+2026,China,3105,"NPK, MAP, DAP e outros mistos",437127.2,224427580,7.698,1,NCM
+2026,Noruega,3105,"NPK, MAP, DAP e outros mistos",381116.482,177253473,6.712,1,NCM
+2026,Cazaquistão,3105,"NPK, MAP, DAP e outros mistos",209150.617,128601270,3.683,1,NCM
+2026,Finlândia,3105,"NPK, MAP, DAP e outros mistos",104461.683,54811633,1.84,1,NCM
+2026,Senegal,3105,"NPK, MAP, DAP e outros mistos",34679.961,3307684,0.611,1,NCM
+2026,Israel,3105,"NPK, MAP, DAP e outros mistos",31630.697,28112913,0.557,1,NCM
+2026,Chile,3105,"NPK, MAP, DAP e outros mistos",23420.56,23698927,0.412,1,NCM
+2026,Espanha,3105,"NPK, MAP, DAP e outros mistos",15935.732,27478180,0.281,1,NCM
+2026,Turquia,3105,"NPK, MAP, DAP e outros mistos",12395.735,11667358,0.218,1,NCM
+2026,Países Baixos (Holanda),3105,"NPK, MAP, DAP e outros mistos",9827.235,4024716,0.173,1,NCM
+2026,Polônia,3105,"NPK, MAP, DAP e outros mistos",8886.515,15837508,0.156,1,NCM
+2026,Alemanha,3105,"NPK, MAP, DAP e outros mistos",5495.154,7600845,0.097,1,NCM
+2026,Jordânia,3105,"NPK, MAP, DAP e outros mistos",5294,4470622,0.093,1,NCM
+2026,México,3105,"NPK, MAP, DAP e outros mistos",4002.927,13079185,0.07,1,NCM
+2026,Itália,3105,"NPK, MAP, DAP e outros mistos",1895.11,6276043,0.033,1,NCM
+2026,França,3105,"NPK, MAP, DAP e outros mistos",1221.478,2876338,0.022,1,NCM
+2026,Canadá,3105,"NPK, MAP, DAP e outros mistos",1069.328,3573264,0.019,1,NCM
+2026,Bélgica,3105,"NPK, MAP, DAP e outros mistos",877.276,1928679,0.015,1,NCM
+2026,Portugal,3105,"NPK, MAP, DAP e outros mistos",701.52,542050,0.012,1,NCM
+2026,Bolívia,3105,"NPK, MAP, DAP e outros mistos",504,156128,0.009,1,NCM
+2026,Irlanda,3105,"NPK, MAP, DAP e outros mistos",479.573,2568982,0.008,1,NCM
+2026,Reino Unido,3105,"NPK, MAP, DAP e outros mistos",337.236,2292284,0.006,1,NCM
+2026,Egito,3105,"NPK, MAP, DAP e outros mistos",300,250200,0.005,1,NCM
+2026,Índia,3105,"NPK, MAP, DAP e outros mistos",289.659,918138,0.005,1,NCM
+2026,Paraguai,3105,"NPK, MAP, DAP e outros mistos",219.191,1339018,0.004,1,NCM
+2026,África do Sul,3105,"NPK, MAP, DAP e outros mistos",148.773,363642,0.003,1,NCM
 2026,Lituânia,3105,"NPK, MAP, DAP e outros mistos",144,146370,0.003,1,NCM
-2026,Argentina,3105,"NPK, MAP, DAP e outros mistos",135.42,608707,0.003,1,NCM
-2026,África do Sul,3105,"NPK, MAP, DAP e outros mistos",118.227,275499,0.002,1,NCM
+2026,Argentina,3105,"NPK, MAP, DAP e outros mistos",135.42,608707,0.002,1,NCM
+2026,Costa Rica,3105,"NPK, MAP, DAP e outros mistos",119.529,359786,0.002,1,NCM
 2026,Suécia,3105,"NPK, MAP, DAP e outros mistos",100.48,87062,0.002,1,NCM
-2026,Costa Rica,3105,"NPK, MAP, DAP e outros mistos",98.013,294425,0.002,1,NCM
-2026,Vietnã,3105,"NPK, MAP, DAP e outros mistos",84.836,76236,0.002,1,NCM
-2026,Peru,3105,"NPK, MAP, DAP e outros mistos",75.164,314800,0.001,1,NCM
+2026,Peru,3105,"NPK, MAP, DAP e outros mistos",97.214,402250,0.002,1,NCM
+2026,Vietnã,3105,"NPK, MAP, DAP e outros mistos",84.836,76236,0.001,1,NCM
+2026,Grécia,3105,"NPK, MAP, DAP e outros mistos",53.672,379622,0.001,1,NCM
 2026,Uruguai,3105,"NPK, MAP, DAP e outros mistos",51.2,124000,0.001,1,NCM
 2026,Coreia do Sul,3105,"NPK, MAP, DAP e outros mistos",47.836,12268,0.001,1,NCM
-2026,Grécia,3105,"NPK, MAP, DAP e outros mistos",24.68,45619,0,1,NCM
+2026,Brasil,3105,"NPK, MAP, DAP e outros mistos",21.274,172375,0,1,NCM
 2026,Japão,3105,"NPK, MAP, DAP e outros mistos",9.385,626428,0,1,NCM
 2026,Geórgia,3105,"NPK, MAP, DAP e outros mistos",0.09,167,0,1,NCM
 2026,Ucrânia,3105,"NPK, MAP, DAP e outros mistos",0.021,1180,0,1,NCM
-2026,Suíça,3105,"NPK, MAP, DAP e outros mistos",0.005,1673,0,1,NCM
+2026,Suíça,3105,"NPK, MAP, DAP e outros mistos",0.005,1817,0,1,NCM
+2026,Malásia,3105,"NPK, MAP, DAP e outros mistos",0.002,12,0,1,NCM

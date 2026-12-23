@@ -1,0 +1,47 @@
+ponto_cod,ponto,uf,tipo,lon,lat
+paranagua,Paranaguá e Antonina,PR,porto,-48.51,-25.5
+santos,Santos,SP,porto,-46.31,-23.96
+rio_grande,Rio Grande,RS,porto,-52.1,-32.1
+vitoria,Vitória,ES,porto,-40.32,-20.32
+sao_francisco,São Francisco do Sul,SC,porto,-48.64,-26.24
+sao_luis,São Luís (Itaqui),MA,porto,-44.37,-2.57
+salvador,Salvador e Aratu,BA,porto,-38.5,-12.85
+santarem,Santarém,PA,porto,-54.74,-2.42
+barcarena,Barcarena e Belém,PA,porto,-48.75,-1.54
+porto_alegre,Porto Alegre,RS,porto,-51.22,-30.0
+manaus,Manaus e Itacoatiara,AM,porto,-60.0,-3.14
+imbituba,Imbituba,SC,porto,-48.65,-28.23
+maceio,Maceió,AL,porto,-35.73,-9.68
+recife,Recife e Suape,PE,porto,-34.93,-8.25
+aracaju,Aracaju (Barra dos Coqueiros),SE,porto,-36.92,-10.84
+rio_de_janeiro,Rio de Janeiro,RJ,porto,-43.2,-22.88
+corumba,Corumbá,MS,fronteira,-57.65,-19.0
+fortaleza,Fortaleza e Pecém,CE,porto,-38.65,-3.62
+itajai,Itajaí,SC,porto,-48.66,-26.9
+itaguai,Itaguaí,RJ,porto,-43.83,-22.93
+acu,Porto do Açu (Campos dos Goytacazes),RJ,porto,-41.0,-21.83
+santana,Santana,AP,porto,-51.17,-0.06
+pelotas,Pelotas,RS,porto,-52.33,-31.78
+sao_sebastiao,São Sebastião,SP,porto,-45.4,-23.81
+natal,Natal,RN,porto,-35.21,-5.78
+ilheus,Ilhéus,BA,porto,-39.03,-14.78
+cabedelo,Cabedelo (João Pessoa),PB,porto,-34.84,-6.97
+pacaraima,Pacaraima,RR,fronteira,-61.15,4.48
+bonfim,Bonfim,RR,fronteira,-59.83,3.36
+guajara_mirim,Guajará-Mirim,RO,fronteira,-65.34,-10.78
+assis_brasil,Assis Brasil,AC,fronteira,-69.57,-10.94
+caceres,Cáceres,MT,fronteira,-57.68,-16.07
+porto_murtinho,Porto Murtinho,MS,fronteira,-57.88,-21.7
+ponta_pora,Ponta Porã,MS,fronteira,-55.73,-22.54
+mundo_novo,Mundo Novo,MS,fronteira,-54.28,-23.94
+guaira,Guaíra,PR,fronteira,-54.26,-24.08
+santa_helena,Santa Helena,PR,fronteira,-54.33,-24.86
+foz_do_iguacu,Foz do Iguaçu,PR,fronteira,-54.59,-25.55
+dionisio_cerqueira,Dionísio Cerqueira,SC,fronteira,-53.64,-26.26
+porto_xavier,Porto Xavier,RS,fronteira,-55.14,-27.91
+sao_borja,São Borja,RS,fronteira,-56.0,-28.66
+uruguaiana,Uruguaiana,RS,fronteira,-57.09,-29.76
+livramento,Santana do Livramento,RS,fronteira,-55.53,-30.89
+bage,Bagé,RS,fronteira,-54.1,-31.33
+jaguarao,Jaguarão,RS,fronteira,-53.38,-32.57
+chui,Chuí,RS,fronteira,-53.46,-33.69

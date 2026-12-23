@@ -1,23 +1,23 @@
 {
-  "gerado_em": "2026-11-19",
+  "gerado_em": "2026-12-23",
   "versoes_das_fontes": {
-    "tratados/faostat": "2026-11-19",
-    "tratados/anda": "2026-11-19",
-    "brutos/ipeadata": "2026-11-19",
-    "tratados/banco_mundial": "2026-11-19",
-    "brutos/bcb_sgs": "2026-11-19",
-    "brutos/comex_stat": "2026-11-19",
+    "tratados/faostat": "2026-12-23",
+    "tratados/anda": "2026-12-23",
+    "brutos/ipeadata": "2026-12-23",
+    "tratados/banco_mundial": "2026-12-23",
+    "brutos/bcb_sgs": "2026-12-23",
+    "brutos/comex_stat": "2026-12-23",
     "brutos/ibge_sidra": "2026-11-19"
   },
   "comex_ano_parcial": 2026,
-  "comex_ultimo_mes": 10,
+  "comex_ultimo_mes": 11,
   "arquivos": {
     "painel_br_anual.csv": {
       "nivel": "Brasil",
       "frequencia": "anual",
       "conteudo": "Painel integrado: FAOSTAT, ANDA, Comex Stat, PAM, preços e câmbio numa linha por ano",
       "fonte": "várias",
-      "bytes": 18257,
+      "bytes": 18265,
       "linhas": 66,
       "colunas": 47,
       "periodo": "1961-2026"
@@ -27,17 +27,17 @@
       "frequencia": "mensal",
       "conteudo": "Painel integrado: ANDA, Comex Stat, preços e câmbio numa linha por mês",
       "fonte": "várias",
-      "bytes": 68117,
-      "linhas": 358,
+      "bytes": 68318,
+      "linhas": 359,
       "colunas": 26,
-      "periodo": "1997-01 a 2026-10"
+      "periodo": "1997-01 a 2026-11"
     },
     "painel_uf_anual.csv": {
       "nivel": "UF",
       "frequencia": "anual",
       "conteudo": "Painel balanceado por UF e ano: PAM, Comex Stat, IDS e Censos",
       "fonte": "várias",
-      "bytes": 120572,
+      "bytes": 120571,
       "linhas": 1431,
       "colunas": 21,
       "periodo": "1974-2026"
@@ -67,77 +67,97 @@
       "frequencia": "anual",
       "conteudo": "Balanço de N, P e K em lavouras: entradas, saídas e eficiência de uso",
       "fonte": "FAOSTAT ESB",
-      "bytes": 26775,
-      "linhas": 189,
+      "bytes": 27235,
+      "linhas": 192,
       "colunas": 17,
-      "periodo": "1961-2023"
+      "periodo": "1961-2024"
     },
     "br_mensal_anda.csv": {
       "nivel": "Brasil",
       "frequencia": "mensal",
       "conteudo": "Entregas ao mercado, produção nacional, importação e exportação de fertilizantes",
       "fonte": "ANDA (PDFs e Ipeadata)",
-      "bytes": 27886,
-      "linhas": 344,
+      "bytes": 27978,
+      "linhas": 345,
       "colunas": 9,
-      "periodo": "1998-01 a 2026-08"
+      "periodo": "1998-01 a 2026-09"
     },
     "br_mensal_precos_cambio.csv": {
       "nivel": "Brasil",
       "frequencia": "mensal",
       "conteudo": "Preços internacionais de fertilizantes, gás natural, soja e milho; câmbio nominal e real; relações de troca",
       "fonte": "Banco Mundial e BCB",
-      "bytes": 97009,
-      "linhas": 802,
+      "bytes": 97168,
+      "linhas": 803,
       "colunas": 25,
-      "periodo": "1960-01 a 2026-10"
+      "periodo": "1960-01 a 2026-11"
     },
     "br_mensal_comercio_comex.csv": {
       "nivel": "Brasil",
       "frequencia": "mensal",
       "conteudo": "Importação e exportação do capítulo 31 por posição (3101 a 3105)",
       "fonte": "Comex Stat",
-      "bytes": 285149,
-      "linhas": 2668,
+      "bytes": 285863,
+      "linhas": 2674,
       "colunas": 14,
-      "periodo": "1989-01 a 2026-10"
+      "periodo": "1989-01 a 2026-11"
     },
     "br_mensal_importacao_ncm.csv": {
       "nivel": "Brasil",
       "frequencia": "mensal",
       "conteudo": "Importação por NCM de 8 dígitos",
       "fonte": "Comex Stat",
-      "bytes": 1405157,
-      "linhas": 9687,
+      "bytes": 1409257,
+      "linhas": 9715,
       "colunas": 9,
-      "periodo": "1997-01 a 2026-10"
+      "periodo": "1997-01 a 2026-11"
     },
     "br_mensal_importacao_materias_primas.csv": {
       "nivel": "Brasil",
       "frequencia": "mensal",
       "conteudo": "Importação de enxofre, rocha fosfática, ácidos sulfúrico e fosfórico e amônia",
       "fonte": "Comex Stat",
-      "bytes": 113746,
-      "linhas": 1787,
+      "bytes": 114067,
+      "linhas": 1792,
       "colunas": 8,
-      "periodo": "1997-01 a 2026-10"
+      "periodo": "1997-01 a 2026-11"
     },
     "br_anual_importacao_origem.csv": {
       "nivel": "Brasil",
       "frequencia": "anual",
       "conteudo": "Importação por país de origem e posição, com participação",
       "fonte": "Comex Stat",
-      "bytes": 411429,
-      "linhas": 6094,
+      "bytes": 411760,
+      "linhas": 6099,
       "colunas": 9,
       "periodo": "1989-2026"
+    },
+    "br_anual_importacao_porto.csv": {
+      "nivel": "Porto",
+      "frequencia": "anual",
+      "conteudo": "Importação por porto ou fronteira de entrada e posição, com coordenadas",
+      "fonte": "Comex Stat",
+      "bytes": 350943,
+      "linhas": 3416,
+      "colunas": 14,
+      "periodo": "1997-2026"
+    },
+    "br_anual_fluxos_importacao.csv": {
+      "nivel": "País, porto e UF",
+      "frequencia": "anual",
+      "conteudo": "Fluxos: país de origem, porto de entrada, UF do produto e posição",
+      "fonte": "Comex Stat",
+      "bytes": 1352574,
+      "linhas": 29505,
+      "colunas": 7,
+      "periodo": "1997-2026"
     },
     "uf_anual_importacao_comex.csv": {
       "nivel": "UF",
       "frequencia": "anual",
       "conteudo": "Importação por UF do produto e posição",
       "fonte": "Comex Stat",
-      "bytes": 278649,
+      "bytes": 278655,
       "linhas": 3355,
       "colunas": 11,
       "periodo": "1997-2026"

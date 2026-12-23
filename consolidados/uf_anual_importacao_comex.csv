@@ -3229,128 +3229,128 @@ ano,uf_cod,uf,uf_nome,regiao,grupo_sh4,grupo,importacao_t,importacao_fob_usd,imp
 2025,52,GO,Goiás,Centro-Oeste,3103,Fosfatados,30368.418,6666972,7239836,0
 2025,52,GO,Goiás,Centro-Oeste,3104,Potássicos,600559.866,184341966,201078721,0
 2025,52,GO,Goiás,Centro-Oeste,3105,"NPK, MAP, DAP e outros mistos",196681.467,108017799,113265569,0
-2026,11,RO,Rondônia,Norte,31,Capítulo 31 (total),976566.334,378045385,403351642,1
-2026,11,RO,Rondônia,Norte,3102,Nitrogenados,355018.513,138457080,148941967,1
+2026,11,RO,Rondônia,Norte,31,Capítulo 31 (total),991310.332,383090992,408790049,1
+2026,11,RO,Rondônia,Norte,3102,Nitrogenados,366687.311,142004895,152755645,1
 2026,11,RO,Rondônia,Norte,3103,Fosfatados,134702.306,56648411,61104994,1
-2026,11,RO,Rondônia,Norte,3104,Potássicos,455870.814,158599635,168520746,1
-2026,11,RO,Rondônia,Norte,3105,"NPK, MAP, DAP e outros mistos",30974.701,24340259,24783935,1
+2026,11,RO,Rondônia,Norte,3104,Potássicos,457446.014,159141507,169079943,1
+2026,11,RO,Rondônia,Norte,3105,"NPK, MAP, DAP e outros mistos",32474.701,25296179,25849467,1
 2026,13,AM,Amazonas,Norte,31,Capítulo 31 (total),0.125,1294,1558,1
 2026,13,AM,Amazonas,Norte,3104,Potássicos,0.125,1294,1558,1
-2026,14,RR,Roraima,Norte,31,Capítulo 31 (total),66883.632,21471056,23818780,1
+2026,14,RR,Roraima,Norte,31,Capítulo 31 (total),71883.632,22674906,25218983,1
 2026,14,RR,Roraima,Norte,3102,Nitrogenados,57.5,41186,43786,1
-2026,14,RR,Roraima,Norte,3103,Fosfatados,16652.713,4159096,4687403,1
+2026,14,RR,Roraima,Norte,3103,Fosfatados,21652.713,5362946,6087606,1
 2026,14,RR,Roraima,Norte,3104,Potássicos,30484.082,9828037,10816705,1
 2026,14,RR,Roraima,Norte,3105,"NPK, MAP, DAP e outros mistos",19689.337,7442737,8270886,1
-2026,15,PA,Pará,Norte,31,Capítulo 31 (total),1632260.491,603572465,665444885,1
-2026,15,PA,Pará,Norte,3102,Nitrogenados,284986.874,77967119,87796970,1
-2026,15,PA,Pará,Norte,3103,Fosfatados,532226.803,212374310,230491699,1
-2026,15,PA,Pará,Norte,3104,Potássicos,637723.357,212598615,239145382,1
-2026,15,PA,Pará,Norte,3105,"NPK, MAP, DAP e outros mistos",177323.457,100632421,108010834,1
-2026,17,TO,Tocantins,Norte,31,Capítulo 31 (total),498295.561,197480123,214460460,1
-2026,17,TO,Tocantins,Norte,3102,Nitrogenados,207103.895,73181904,79357686,1
+2026,15,PA,Pará,Norte,31,Capítulo 31 (total),1864893.426,679920124,752344877,1
+2026,15,PA,Pará,Norte,3102,Nitrogenados,462021.937,131221910,148748057,1
+2026,15,PA,Pará,Norte,3103,Fosfatados,532228.59,212374824,230492213,1
+2026,15,PA,Pará,Norte,3104,Potássicos,649597.942,216455238,243721439,1
+2026,15,PA,Pará,Norte,3105,"NPK, MAP, DAP e outros mistos",221044.957,119868152,129383168,1
+2026,17,TO,Tocantins,Norte,31,Capítulo 31 (total),519395.711,204397323,222573838,1
+2026,17,TO,Tocantins,Norte,3102,Nitrogenados,207668.285,73420503,79642624,1
 2026,17,TO,Tocantins,Norte,3103,Fosfatados,55636.69,23097105,24511052,1
-2026,17,TO,Tocantins,Norte,3104,Potássicos,185366.866,64636482,72170168,1
+2026,17,TO,Tocantins,Norte,3104,Potássicos,205902.626,71315083,79998608,1
 2026,17,TO,Tocantins,Norte,3105,"NPK, MAP, DAP e outros mistos",50188.11,36564632,38421554,1
-2026,21,MA,Maranhão,Nordeste,31,Capítulo 31 (total),2512917.718,839572416,924841832,1
-2026,21,MA,Maranhão,Nordeste,3102,Nitrogenados,399113.246,95281876,107602867,1
-2026,21,MA,Maranhão,Nordeste,3103,Fosfatados,819844.458,241269827,262383059,1
-2026,21,MA,Maranhão,Nordeste,3104,Potássicos,998048.562,339381196,381220384,1
-2026,21,MA,Maranhão,Nordeste,3105,"NPK, MAP, DAP e outros mistos",295911.452,163639517,173635522,1
-2026,22,PI,Piauí,Nordeste,31,Capítulo 31 (total),12899.402,5199225,5679917,1
+2026,21,MA,Maranhão,Nordeste,31,Capítulo 31 (total),2673740.899,913249032,1004903153,1
+2026,21,MA,Maranhão,Nordeste,3102,Nitrogenados,453415.513,110403247,124797092,1
+2026,21,MA,Maranhão,Nordeste,3103,Fosfatados,863856.098,262788213,285050094,1
+2026,21,MA,Maranhão,Nordeste,3104,Potássicos,1022971.812,347225839,390114030,1
+2026,21,MA,Maranhão,Nordeste,3105,"NPK, MAP, DAP e outros mistos",333497.476,192831733,204941937,1
+2026,22,PI,Piauí,Nordeste,31,Capítulo 31 (total),12928.202,5565730,6048317,1
 2026,22,PI,Piauí,Nordeste,3101,Orgânicos (origem animal ou vegetal),0.202,14104,15858,1
 2026,22,PI,Piauí,Nordeste,3102,Nitrogenados,2828,1230415,1443010,1
-2026,22,PI,Piauí,Nordeste,3105,"NPK, MAP, DAP e outros mistos",10071.2,3954706,4221049,1
-2026,23,CE,Ceará,Nordeste,31,Capítulo 31 (total),120210.303,50731958,55627904,1
+2026,22,PI,Piauí,Nordeste,3105,"NPK, MAP, DAP e outros mistos",10100,4321211,4589449,1
+2026,23,CE,Ceará,Nordeste,31,Capítulo 31 (total),121623.703,52292460,57259742,1
 2026,23,CE,Ceará,Nordeste,3102,Nitrogenados,50632.899,14236191,16567708,1
 2026,23,CE,Ceará,Nordeste,3103,Fosfatados,16459.783,4915607,5402291,1
-2026,23,CE,Ceará,Nordeste,3104,Potássicos,35129.42,14961035,16008420,1
-2026,23,CE,Ceará,Nordeste,3105,"NPK, MAP, DAP e outros mistos",17988.201,16619125,17649485,1
-2026,24,RN,Rio Grande do Norte,Nordeste,31,Capítulo 31 (total),608.673,595800,622226,1
+2026,23,CE,Ceará,Nordeste,3104,Potássicos,35634.82,15372747,16440538,1
+2026,23,CE,Ceará,Nordeste,3105,"NPK, MAP, DAP e outros mistos",18896.201,17767915,18849205,1
+2026,24,RN,Rio Grande do Norte,Nordeste,31,Capítulo 31 (total),656.673,652847,679578,1
 2026,24,RN,Rio Grande do Norte,Nordeste,3102,Nitrogenados,303.144,76921,92267,1
 2026,24,RN,Rio Grande do Norte,Nordeste,3103,Fosfatados,0.554,2185,2253,1
-2026,24,RN,Rio Grande do Norte,Nordeste,3104,Potássicos,235.354,307800,311073,1
+2026,24,RN,Rio Grande do Norte,Nordeste,3104,Potássicos,283.354,364847,368425,1
 2026,24,RN,Rio Grande do Norte,Nordeste,3105,"NPK, MAP, DAP e outros mistos",69.621,208894,216633,1
 2026,25,PB,Paraíba,Nordeste,31,Capítulo 31 (total),1268,668320,716500,1
 2026,25,PB,Paraíba,Nordeste,3102,Nitrogenados,1268,668320,716500,1
-2026,26,PE,Pernambuco,Nordeste,31,Capítulo 31 (total),121747.581,47118015,52316507,1
+2026,26,PE,Pernambuco,Nordeste,31,Capítulo 31 (total),145645.014,58141704,64528451,1
 2026,26,PE,Pernambuco,Nordeste,3101,Orgânicos (origem animal ou vegetal),2.072,6674,6741,1
-2026,26,PE,Pernambuco,Nordeste,3102,Nitrogenados,54736.672,13651962,15664603,1
+2026,26,PE,Pernambuco,Nordeste,3102,Nitrogenados,54846.672,13711879,15753586,1
 2026,26,PE,Pernambuco,Nordeste,3103,Fosfatados,2343.614,629918,691423,1
-2026,26,PE,Pernambuco,Nordeste,3104,Potássicos,32733.076,10727929,12393065,1
-2026,26,PE,Pernambuco,Nordeste,3105,"NPK, MAP, DAP e outros mistos",31932.147,22101532,23560675,1
-2026,27,AL,Alagoas,Nordeste,31,Capítulo 31 (total),107301.58,40940815,45538774,1
-2026,27,AL,Alagoas,Nordeste,3102,Nitrogenados,65498.036,19644629,22411857,1
+2026,26,PE,Pernambuco,Nordeste,3104,Potássicos,50585.783,16671467,19117888,1
+2026,26,PE,Pernambuco,Nordeste,3105,"NPK, MAP, DAP e outros mistos",37866.873,27121766,28958813,1
+2026,27,AL,Alagoas,Nordeste,31,Capítulo 31 (total),115635.9,44175446,49195772,1
+2026,27,AL,Alagoas,Nordeste,3102,Nitrogenados,68530.356,20615306,23535100,1
 2026,27,AL,Alagoas,Nordeste,3103,Fosfatados,4154.17,1074372,1178138,1
 2026,27,AL,Alagoas,Nordeste,3104,Potássicos,10748.692,3807207,4245620,1
-2026,27,AL,Alagoas,Nordeste,3105,"NPK, MAP, DAP e outros mistos",26900.682,16414607,17703159,1
-2026,28,SE,Sergipe,Nordeste,31,Capítulo 31 (total),71191.08,41366113,43757837,1
-2026,28,SE,Sergipe,Nordeste,3102,Nitrogenados,18956.08,8798632,9284586,1
+2026,27,AL,Alagoas,Nordeste,3105,"NPK, MAP, DAP e outros mistos",32202.682,18678561,20236914,1
+2026,28,SE,Sergipe,Nordeste,31,Capítulo 31 (total),72641.08,37569124,40011177,1
+2026,28,SE,Sergipe,Nordeste,3102,Nitrogenados,22506.08,9531395,10146320,1
 2026,28,SE,Sergipe,Nordeste,3103,Fosfatados,10257.21,2516121,2804154,1
-2026,28,SE,Sergipe,Nordeste,3104,Potássicos,2550,848435,976748,1
-2026,28,SE,Sergipe,Nordeste,3105,"NPK, MAP, DAP e outros mistos",39427.79,29202925,30692349,1
-2026,29,BA,Bahia,Nordeste,31,Capítulo 31 (total),2258442.977,805473623,885155489,1
+2026,28,SE,Sergipe,Nordeste,3104,Potássicos,7800,2708773,2985537,1
+2026,28,SE,Sergipe,Nordeste,3105,"NPK, MAP, DAP e outros mistos",32077.79,22812835,24075166,1
+2026,29,BA,Bahia,Nordeste,31,Capítulo 31 (total),2522144.152,880757645,968594026,1
 2026,29,BA,Bahia,Nordeste,3101,Orgânicos (origem animal ou vegetal),503.52,280475,305881,1
-2026,29,BA,Bahia,Nordeste,3102,Nitrogenados,789220.74,207000837,230408979,1
-2026,29,BA,Bahia,Nordeste,3103,Fosfatados,434644.531,137909997,150349958,1
-2026,29,BA,Bahia,Nordeste,3104,Potássicos,702944.63,240337450,270678774,1
-2026,29,BA,Bahia,Nordeste,3105,"NPK, MAP, DAP e outros mistos",331129.556,219944864,233411897,1
-2026,31,MG,Minas Gerais,Sudeste,31,Capítulo 31 (total),2387444.921,912720083,1001032716,1
-2026,31,MG,Minas Gerais,Sudeste,3101,Orgânicos (origem animal ou vegetal),282.738,413924,477883,1
-2026,31,MG,Minas Gerais,Sudeste,3102,Nitrogenados,1003934.771,326798180,362540571,1
-2026,31,MG,Minas Gerais,Sudeste,3103,Fosfatados,33462.117,12372015,13197293,1
-2026,31,MG,Minas Gerais,Sudeste,3104,Potássicos,998454.632,343755144,381600604,1
-2026,31,MG,Minas Gerais,Sudeste,3105,"NPK, MAP, DAP e outros mistos",351310.663,229380820,243216365,1
-2026,32,ES,Espírito Santo,Sudeste,31,Capítulo 31 (total),572097.568,213752171,236970089,1
+2026,29,BA,Bahia,Nordeste,3102,Nitrogenados,924128.125,242169125,268761947,1
+2026,29,BA,Bahia,Nordeste,3103,Fosfatados,491256.831,149690546,163853080,1
+2026,29,BA,Bahia,Nordeste,3104,Potássicos,728384.52,248658687,280271196,1
+2026,29,BA,Bahia,Nordeste,3105,"NPK, MAP, DAP e outros mistos",377871.156,239958812,255401922,1
+2026,31,MG,Minas Gerais,Sudeste,31,Capítulo 31 (total),2620432.578,999581135,1099492116,1
+2026,31,MG,Minas Gerais,Sudeste,3101,Orgânicos (origem animal ou vegetal),337.774,503036,579455,1
+2026,31,MG,Minas Gerais,Sudeste,3102,Nitrogenados,1112517.59,364437472,405402031,1
+2026,31,MG,Minas Gerais,Sudeste,3103,Fosfatados,34073.357,12752697,13594824,1
+2026,31,MG,Minas Gerais,Sudeste,3104,Potássicos,1081235.214,370042015,412138117,1
+2026,31,MG,Minas Gerais,Sudeste,3105,"NPK, MAP, DAP e outros mistos",392268.643,251845915,267777689,1
+2026,32,ES,Espírito Santo,Sudeste,31,Capítulo 31 (total),679687.144,239462576,265903017,1
 2026,32,ES,Espírito Santo,Sudeste,3101,Orgânicos (origem animal ou vegetal),22,2536,7821,1
-2026,32,ES,Espírito Santo,Sudeste,3102,Nitrogenados,269427.637,81224487,90752234,1
-2026,32,ES,Espírito Santo,Sudeste,3104,Potássicos,153922.802,50595343,57755362,1
-2026,32,ES,Espírito Santo,Sudeste,3105,"NPK, MAP, DAP e outros mistos",148725.129,81929805,88454672,1
-2026,33,RJ,Rio de Janeiro,Sudeste,31,Capítulo 31 (total),38713.377,18506487,20818987,1
-2026,33,RJ,Rio de Janeiro,Sudeste,3101,Orgânicos (origem animal ou vegetal),420.224,1960634,2000254,1
-2026,33,RJ,Rio de Janeiro,Sudeste,3102,Nitrogenados,3282.299,2471355,2702194,1
-2026,33,RJ,Rio de Janeiro,Sudeste,3104,Potássicos,34267.538,11672218,13637394,1
-2026,33,RJ,Rio de Janeiro,Sudeste,3105,"NPK, MAP, DAP e outros mistos",743.316,2402280,2479145,1
-2026,35,SP,São Paulo,Sudeste,31,Capítulo 31 (total),3069911.952,1345137630,1466556331,1
-2026,35,SP,São Paulo,Sudeste,3101,Orgânicos (origem animal ou vegetal),3755.516,7653307,7911717,1
-2026,35,SP,São Paulo,Sudeste,3102,Nitrogenados,1212735.528,416162022,465576898,1
-2026,35,SP,São Paulo,Sudeste,3103,Fosfatados,186122.214,100295032,104549637,1
-2026,35,SP,São Paulo,Sudeste,3104,Potássicos,891868.251,307918919,342169337,1
-2026,35,SP,São Paulo,Sudeste,3105,"NPK, MAP, DAP e outros mistos",775430.443,513108350,546348742,1
-2026,41,PR,Paraná,Sul,31,Capítulo 31 (total),5838860.376,2373177335,2565643798,1
-2026,41,PR,Paraná,Sul,3101,Orgânicos (origem animal ou vegetal),253.78,535072,560212,1
-2026,41,PR,Paraná,Sul,3102,Nitrogenados,1791022.819,546711408,598670284,1
-2026,41,PR,Paraná,Sul,3103,Fosfatados,765856.092,321330445,339623706,1
-2026,41,PR,Paraná,Sul,3104,Potássicos,2172956.701,747051683,827512043,1
-2026,41,PR,Paraná,Sul,3105,"NPK, MAP, DAP e outros mistos",1108770.984,757548727,799277553,1
-2026,42,SC,Santa Catarina,Sul,31,Capítulo 31 (total),1724990.165,721259182,784189070,1
-2026,42,SC,Santa Catarina,Sul,3101,Orgânicos (origem animal ou vegetal),71.2,134421,139820,1
-2026,42,SC,Santa Catarina,Sul,3102,Nitrogenados,1034675.623,432749482,468915542,1
-2026,42,SC,Santa Catarina,Sul,3103,Fosfatados,82474.532,29159364,31906714,1
-2026,42,SC,Santa Catarina,Sul,3104,Potássicos,438896.434,147437078,164122982,1
-2026,42,SC,Santa Catarina,Sul,3105,"NPK, MAP, DAP e outros mistos",168872.376,111778837,119104012,1
-2026,43,RS,Rio Grande do Sul,Sul,31,Capítulo 31 (total),4847624.328,2053474845,2218133862,1
-2026,43,RS,Rio Grande do Sul,Sul,3101,Orgânicos (origem animal ou vegetal),250.414,397273,413060,1
-2026,43,RS,Rio Grande do Sul,Sul,3102,Nitrogenados,1654763.421,555038281,600035724,1
-2026,43,RS,Rio Grande do Sul,Sul,3103,Fosfatados,506249.567,208485682,221687270,1
-2026,43,RS,Rio Grande do Sul,Sul,3104,Potássicos,1526471.432,516702429,578055514,1
-2026,43,RS,Rio Grande do Sul,Sul,3105,"NPK, MAP, DAP e outros mistos",1159889.494,772851180,817942294,1
-2026,50,MS,Mato Grosso do Sul,Centro-Oeste,31,Capítulo 31 (total),131891.58,57355755,62423613,1
-2026,50,MS,Mato Grosso do Sul,Centro-Oeste,3102,Nitrogenados,65526.222,27455098,29827264,1
+2026,32,ES,Espírito Santo,Sudeste,3102,Nitrogenados,342923.598,94965050,106152357,1
+2026,32,ES,Espírito Santo,Sudeste,3104,Potássicos,179095.85,58668434,66943488,1
+2026,32,ES,Espírito Santo,Sudeste,3105,"NPK, MAP, DAP e outros mistos",157645.696,85826556,92799351,1
+2026,33,RJ,Rio de Janeiro,Sudeste,31,Capítulo 31 (total),47552.829,23209527,26231875,1
+2026,33,RJ,Rio de Janeiro,Sudeste,3101,Orgânicos (origem animal ou vegetal),739.408,3467918,3536431,1
+2026,33,RJ,Rio de Janeiro,Sudeste,3102,Nitrogenados,3330.299,2503903,2736191,1
+2026,33,RJ,Rio de Janeiro,Sudeste,3104,Potássicos,42549.613,14238322,16862367,1
+2026,33,RJ,Rio de Janeiro,Sudeste,3105,"NPK, MAP, DAP e outros mistos",933.509,2999384,3096886,1
+2026,35,SP,São Paulo,Sudeste,31,Capítulo 31 (total),3345025.635,1457085116,1591544987,1
+2026,35,SP,São Paulo,Sudeste,3101,Orgânicos (origem animal ou vegetal),4401.663,8827170,9129044,1
+2026,35,SP,São Paulo,Sudeste,3102,Nitrogenados,1384331.299,472101149,529284686,1
+2026,35,SP,São Paulo,Sudeste,3103,Fosfatados,186124.46,100304905,104559555,1
+2026,35,SP,São Paulo,Sudeste,3104,Potássicos,941409.235,324976093,361440968,1
+2026,35,SP,São Paulo,Sudeste,3105,"NPK, MAP, DAP e outros mistos",828758.978,550875799,587130734,1
+2026,41,PR,Paraná,Sul,31,Capítulo 31 (total),6633350.664,2654645580,2874007547,1
+2026,41,PR,Paraná,Sul,3101,Orgânicos (origem animal ou vegetal),280.78,548598,580698,1
+2026,41,PR,Paraná,Sul,3102,Nitrogenados,2322457.423,710604689,777462329,1
+2026,41,PR,Paraná,Sul,3103,Fosfatados,804966.82,331108188,350435058,1
+2026,41,PR,Paraná,Sul,3104,Potássicos,2276292.281,779795900,865155432,1
+2026,41,PR,Paraná,Sul,3105,"NPK, MAP, DAP e outros mistos",1229353.36,832588205,880374030,1
+2026,42,SC,Santa Catarina,Sul,31,Capítulo 31 (total),1855981.104,778535909,847646020,1
+2026,42,SC,Santa Catarina,Sul,3101,Orgânicos (origem animal ou vegetal),90.1,178166,189745,1
+2026,42,SC,Santa Catarina,Sul,3102,Nitrogenados,1117072.045,467454489,507295806,1
+2026,42,SC,Santa Catarina,Sul,3103,Fosfatados,83724.532,29961026,32744839,1
+2026,42,SC,Santa Catarina,Sul,3104,Potássicos,470808.051,157279906,175498592,1
+2026,42,SC,Santa Catarina,Sul,3105,"NPK, MAP, DAP e outros mistos",184286.376,123662322,131917038,1
+2026,43,RS,Rio Grande do Sul,Sul,31,Capítulo 31 (total),5192489.63,2203674101,2382852597,1
+2026,43,RS,Rio Grande do Sul,Sul,3101,Orgânicos (origem animal ou vegetal),300.11,553582,581501,1
+2026,43,RS,Rio Grande do Sul,Sul,3102,Nitrogenados,1814104.577,615279284,665715114,1
+2026,43,RS,Rio Grande do Sul,Sul,3103,Fosfatados,519266.647,216612704,230138275,1
+2026,43,RS,Rio Grande do Sul,Sul,3104,Potássicos,1615838.201,544791525,611410634,1
+2026,43,RS,Rio Grande do Sul,Sul,3105,"NPK, MAP, DAP e outros mistos",1242980.095,826437006,875007073,1
+2026,50,MS,Mato Grosso do Sul,Centro-Oeste,31,Capítulo 31 (total),138395.68,58886601,64152888,1
+2026,50,MS,Mato Grosso do Sul,Centro-Oeste,3102,Nitrogenados,72030.222,28985908,31556503,1
 2026,50,MS,Mato Grosso do Sul,Centro-Oeste,3103,Fosfatados,9212.752,3388045,3800545,1
-2026,50,MS,Mato Grosso do Sul,Centro-Oeste,3104,Potássicos,35570.025,12309182,13827501,1
+2026,50,MS,Mato Grosso do Sul,Centro-Oeste,3104,Potássicos,35570.125,12309218,13827537,1
 2026,50,MS,Mato Grosso do Sul,Centro-Oeste,3105,"NPK, MAP, DAP e outros mistos",21582.581,14203430,14968303,1
-2026,51,MT,Mato Grosso,Centro-Oeste,31,Capítulo 31 (total),4693360.845,1562431642,1716139155,1
+2026,51,MT,Mato Grosso,Centro-Oeste,31,Capítulo 31 (total),5449677.303,1773549137,1954275641,1
 2026,51,MT,Mato Grosso,Centro-Oeste,3101,Orgânicos (origem animal ou vegetal),0.616,61932,68636,1
-2026,51,MT,Mato Grosso,Centro-Oeste,3102,Nitrogenados,1433608.531,357906751,398523357,1
-2026,51,MT,Mato Grosso,Centro-Oeste,3103,Fosfatados,761497.918,271810684,293479728,1
-2026,51,MT,Mato Grosso,Centro-Oeste,3104,Potássicos,2164268.102,734619411,816087559,1
-2026,51,MT,Mato Grosso,Centro-Oeste,3105,"NPK, MAP, DAP e outros mistos",333985.678,198032864,207979875,1
-2026,52,GO,Goiás,Centro-Oeste,31,Capítulo 31 (total),1010241.95,384382053,419150191,1
-2026,52,GO,Goiás,Centro-Oeste,3101,Orgânicos (origem animal ou vegetal),34.138,70704,73941,1
-2026,52,GO,Goiás,Centro-Oeste,3102,Nitrogenados,295717.694,81809597,90835894,1
+2026,51,MT,Mato Grosso,Centro-Oeste,3102,Nitrogenados,1978982.308,495686364,553315439,1
+2026,51,MT,Mato Grosso,Centro-Oeste,3103,Fosfatados,762609.271,272055441,293757485,1
+2026,51,MT,Mato Grosso,Centro-Oeste,3104,Potássicos,2358706.329,798578323,889179248,1
+2026,51,MT,Mato Grosso,Centro-Oeste,3105,"NPK, MAP, DAP e outros mistos",349378.779,207167077,217954833,1
+2026,52,GO,Goiás,Centro-Oeste,31,Capítulo 31 (total),1191764.223,439165938,479952986,1
+2026,52,GO,Goiás,Centro-Oeste,3101,Orgânicos (origem animal ou vegetal),43.894,109022,116030,1
+2026,52,GO,Goiás,Centro-Oeste,3102,Nitrogenados,406315.008,111975428,124169104,1
 2026,52,GO,Goiás,Centro-Oeste,3103,Fosfatados,86897.795,51831889,54018125,1
-2026,52,GO,Goiás,Centro-Oeste,3104,Potássicos,532146.596,180837378,200664600,1
-2026,52,GO,Goiás,Centro-Oeste,3105,"NPK, MAP, DAP e outros mistos",95445.727,69832485,73557631,1
-2026,53,DF,Distrito Federal,Centro-Oeste,31,Capítulo 31 (total),0.144,12373,14820,1
-2026,53,DF,Distrito Federal,Centro-Oeste,3101,Orgânicos (origem animal ou vegetal),0.144,1462,3760,1
+2026,52,GO,Goiás,Centro-Oeste,3104,Potássicos,593243.799,200997030,223264347,1
+2026,52,GO,Goiás,Centro-Oeste,3105,"NPK, MAP, DAP e outros mistos",105263.727,74252569,78385380,1
+2026,53,DF,Distrito Federal,Centro-Oeste,31,Capítulo 31 (total),0.483,14044,20033,1
+2026,53,DF,Distrito Federal,Centro-Oeste,3101,Orgânicos (origem animal ou vegetal),0.483,3133,8973,1
 2026,53,DF,Distrito Federal,Centro-Oeste,3102,Nitrogenados,0,10911,11060,1

@@ -3,7 +3,7 @@
 Consolida as bases de dados/brutos e dados/tratados em séries prontas para análise.
 
 Uso (a partir de qualquer pasta):
-    python consolidar.py                 # usa a versão (pasta datada) mais recente de cada fonte
+    python consolidar.py                 # usa a versão (pasta datada) mais recente de cada arquivo
     python consolidar.py --sem-site      # não copia os arquivos para docs/dados
 
 Saídas
@@ -20,7 +20,7 @@ Convenções
 
 Requer Python 3.9+ e pandas.
 """
-import argparse, datetime, json, os, re, shutil, sys
+import argparse, datetime, glob, json, os, re, shutil, sys
 
 import numpy as np
 import pandas as pd
@@ -64,6 +64,8 @@ DESCRICOES = {
     "br_mensal_importacao_ncm.csv": ("Brasil", "mensal", "Importação por NCM de 8 dígitos", "Comex Stat"),
     "br_mensal_importacao_materias_primas.csv": ("Brasil", "mensal", "Importação de enxofre, rocha fosfática, ácidos sulfúrico e fosfórico e amônia", "Comex Stat"),
     "br_anual_importacao_origem.csv": ("Brasil", "anual", "Importação por país de origem e posição, com participação", "Comex Stat"),
+    "br_anual_importacao_porto.csv": ("Porto", "anual", "Importação por porto ou fronteira de entrada e posição, com coordenadas", "Comex Stat"),
+    "br_anual_fluxos_importacao.csv": ("País, porto e UF", "anual", "Fluxos: país de origem, porto de entrada, UF do produto e posição", "Comex Stat"),
     "uf_anual_importacao_comex.csv": ("UF", "anual", "Importação por UF do produto e posição", "Comex Stat"),
     "uf_anual_entregas_nutriente_ids.csv": ("UF", "anual", "Entregas por nutriente e kg/ha, por UF, região e Brasil", "IBGE, IDS"),
     "uf_anual_area_culturas_pam.csv": ("UF", "anual", "Área plantada e colhida, quantidade e valor: total das lavouras e nove culturas", "IBGE, PAM"),
@@ -77,14 +79,20 @@ def log(*a):
     print(datetime.datetime.now().strftime("%H:%M:%S"), *a, flush=True)
 
 
-def ultima(tipo, fonte):
-    """Caminho da pasta datada mais recente de uma fonte (brutos ou tratados)."""
+def ultima(tipo, fonte, arquivo):
+    """Caminho do arquivo na pasta datada mais recente que o contém (aceita * no nome).
+
+    Uma versão pode trazer só parte dos arquivos (baixar_bases.py --so-novos), por isso a
+    busca é por arquivo, não por pasta. VERSOES guarda a data mais nova usada em cada fonte.
+    """
     raiz = os.path.join(BASE, tipo, fonte)
-    datas = sorted(d for d in os.listdir(raiz) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d))
-    if not datas:
-        raise FileNotFoundError(f"sem versão datada em {raiz}")
-    VERSOES[f"{tipo}/{fonte}"] = datas[-1]
-    return os.path.join(raiz, datas[-1])
+    for data in sorted((d for d in os.listdir(raiz) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)), reverse=True):
+        achados = sorted(glob.glob(os.path.join(raiz, data, arquivo)))
+        if achados:
+            chave = f"{tipo}/{fonte}"
+            VERSOES[chave] = max(VERSOES.get(chave, ""), data)
+            return achados[-1]
+    raise FileNotFoundError(f"{arquivo} não existe em nenhuma versão de {raiz}")
 
 
 def num(s):
@@ -123,10 +131,9 @@ def mensal(ano, mes):
 
 # ----------------------------------------------------------------- FAOSTAT
 def faostat():
-    p = ultima("tratados", "faostat")
     F = "FAOSTAT"
     # --- RFN: nutrientes
-    rfn = pd.read_csv(os.path.join(p, "faostat_RFN_brasil.csv"))
+    rfn = pd.read_csv(ultima("tratados", "faostat", "faostat_RFN_brasil.csv"))
     nomes = {"Nutrient nitrogen N (total)": "N", "Nutrient phosphate P2O5 (total)": "P2O5", "Nutrient potash K2O (total)": "K2O"}
     elem = {"Production": "producao_t", "Import quantity": "importacao_t", "Export quantity": "exportacao_t",
             "Agricultural Use": "uso_agricola_t", "Use per area of cropland": "uso_kg_ha"}
@@ -161,7 +168,7 @@ def faostat():
     ], f"{w.ano.min()}-{w.ano.max()}")
 
     # --- RFB: produtos
-    rfb = pd.read_csv(os.path.join(p, "faostat_RFB_brasil.csv"))
+    rfb = pd.read_csv(ultima("tratados", "faostat", "faostat_RFB_brasil.csv"))
     pt = {"Ammonia, anhydrous": "Amônia anidra", "Ammonium nitrate (AN)": "Nitrato de amônio",
           "Ammonium sulphate": "Sulfato de amônio",
           "Calcium ammonium nitrate (CAN) and other mixtures with calcium carbonate": "Nitrocálcio (CAN) e misturas com carbonato de cálcio",
@@ -199,7 +206,7 @@ def faostat():
     ], f"{w.ano.min()}-{w.ano.max()}")
 
     # --- ESB: balanço de nutrientes em lavouras
-    esb = pd.read_csv(os.path.join(p, "faostat_ESB_brasil.csv"))
+    esb = pd.read_csv(ultima("tratados", "faostat", "faostat_ESB_brasil.csv"))
     itens = {"Mineral fertilizers": "fertilizante_mineral", "Manure applied": "esterco_aplicado",
              "Atmospheric deposition": "deposicao_atmosferica", "Biological fixation": "fixacao_biologica",
              "Seed": "sementes", "Input": "entradas", "Crop harvest removal": "remocao_colheita",
@@ -237,17 +244,17 @@ def faostat():
 
 # ----------------------------------------------------------------- ANDA
 def anda():
-    pdfs = pd.read_csv(os.path.join(ultima("tratados", "anda"), "anda_principais_indicadores_por_edicao.csv"))
+    pdfs = pd.read_csv(ultima("tratados", "anda", "anda_principais_indicadores_por_edicao.csv"))
     pdfs["edicao"] = pdfs["edicao_arquivo"].str.extract(r"_(\d{4})")[0].astype(int)
     # Para cada mês vale a edição mais recente que o publica (cada edição revisa os 3 anos anteriores).
     # De 2013 em diante os PDFs são preferidos ao Ipeadata: as edições concordam entre si e o Ipeadata
-    # tem erros de digitação (ex.: jun/2014 repete o valor de mar/2014).
+    # tinha erros de digitação até nov/2026 (jun/2014 repetia mar/2014), corrigidos na revisão de dez/2026.
     pdfs = pdfs.dropna(subset=["toneladas_produto"]).sort_values("edicao")
     ult = pdfs.groupby(["serie", "ano", "mes"], as_index=False).last()
     a = ult.pivot(index=["ano", "mes"], columns="serie", values="toneladas_produto").reset_index()
     a["fonte"] = "ANDA, Principais Indicadores (PDF)"
 
-    ipea = pd.read_csv(os.path.join(ultima("brutos", "ipeadata"), "ipeadata_series.csv"))
+    ipea = pd.read_csv(ultima("brutos", "ipeadata", "ipeadata_series.csv"))
     cod = {"ANDA12_VFERTILIZ12": "entregas", "ANDA12_PFERTILIZ12": "producao", "ANDA12_MFERTILIZ12": "importacao",
            "ANDA12_NPKFERTILIZ12": "exportacao"}
     i = ipea[ipea["codigo"].isin(cod)].copy()
@@ -283,7 +290,7 @@ def anda():
 
 # ----------------------------------------------------------------- preços e câmbio
 def precos():
-    pk = pd.read_csv(os.path.join(ultima("tratados", "banco_mundial"), "pinksheet_fertilizantes_gas_graos_mensal.csv"), dtype=str)
+    pk = pd.read_csv(ultima("tratados", "banco_mundial", "pinksheet_fertilizantes_gas_graos_mensal.csv"), dtype=str)
     ren = {"Natural gas, US ($/mmbtu)": "gas_natural_eua_usd_mmbtu", "Natural gas, Europe ($/mmbtu)": "gas_natural_europa_usd_mmbtu",
            "Natural gas index (2010=100)": "gas_natural_indice", "Soybeans ($/mt)": "soja_usd_t", "Maize ($/mt)": "milho_usd_t",
            "Phosphate rock ($/mt)": "rocha_fosfatica_usd_t", "DAP ($/mt)": "dap_usd_t", "TSP ($/mt)": "tsp_usd_t",
@@ -295,7 +302,7 @@ def precos():
     for o, n in ren.items():
         d[n] = pd.to_numeric(pk[o], errors="coerce")
 
-    bcb = pd.read_csv(os.path.join(ultima("brutos", "bcb_sgs"), "bcb_sgs_cambio.csv"))
+    bcb = pd.read_csv(ultima("brutos", "bcb_sgs", "bcb_sgs_cambio.csv"))
     series = {3698: "cambio_brl_usd_media", 3696: "cambio_brl_usd_fim", 11752: "cambio_real_efetivo_indice", 11753: "cambio_real_usd_indice"}
     b = bcb[bcb["serie"].isin(series)].copy()
     b["col"] = b["serie"].map(series)
@@ -339,13 +346,12 @@ def precos():
 
 # ----------------------------------------------------------------- Comex Stat
 def comex():
-    p = ultima("brutos", "comex_stat")
     C = "Comex Stat (MDIC/Secex)"
-    imp = pd.read_csv(os.path.join(p, "comex_importacao_cap31_ncm_pais_uf_mensal_1997_2026.csv"), dtype={"coNcm": str})
-    exp = pd.read_csv(os.path.join(p, "comex_exportacao_cap31_ncm_pais_uf_mensal_1997_2026.csv"), dtype={"coNcm": str})
-    mp = pd.read_csv(os.path.join(p, "comex_importacao_materias_primas_ncm_pais_uf_mensal_1997_2026.csv"), dtype={"coNcm": str})
-    hist = pd.read_csv(os.path.join(p, "comex_historico_nbm_importacao_fertilizantes_materias_primas_1989_1996.csv"))
-    nbm = pd.read_csv(os.path.join(p, "comex_tabela_nbm_fertilizantes.csv"), dtype=str)
+    imp = pd.read_csv(ultima("brutos", "comex_stat", "comex_importacao_cap31_ncm_pais_uf_mensal_1997_*.csv"), dtype={"coNcm": str})
+    exp = pd.read_csv(ultima("brutos", "comex_stat", "comex_exportacao_cap31_ncm_pais_uf_mensal_1997_*.csv"), dtype={"coNcm": str})
+    mp = pd.read_csv(ultima("brutos", "comex_stat", "comex_importacao_materias_primas_ncm_pais_uf_mensal_1997_*.csv"), dtype={"coNcm": str})
+    hist = pd.read_csv(ultima("brutos", "comex_stat", "comex_historico_nbm_importacao_fertilizantes_materias_primas_1989_1996.csv"))
+    nbm = pd.read_csv(ultima("brutos", "comex_stat", "comex_tabela_nbm_fertilizantes.csv"), dtype=str)
     for d in (imp, exp, mp):
         d["sh4"] = d["coNcm"].str[:4]
     if nbm["nbm"].duplicated().any():
@@ -484,22 +490,74 @@ def comex():
         ("importacao_fob_usd", "Importação, valor FOB", "US$", C), ("importacao_cif_usd", "Importação, valor CIF", "US$", C),
         ("ano_parcial", f"1 quando o ano não está completo na fonte (hoje: {ano_parcial}, até o mês {ultimo})", "0/1", ""),
     ], f"{u.ano.min()}-{u.ano.max()}")
+    portos(ano_parcial, int(ultimo), C)
     return g, u, ano_parcial, int(ultimo)
+
+
+def portos(ano_parcial, ultimo, C):
+    """Importação por ponto de entrada. As URF mudam de código e nome; aux_urf.csv junta as do mesmo lugar."""
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    d = pd.read_csv(ultima("brutos", "comex_stat", "comex_importacao_cap31_porto_pais_uf_anual_1997_*.csv"), dtype={"headingCode": str})
+    pt = pd.read_csv(os.path.join(aqui, "aux_portos.csv"))
+    de = pd.read_csv(os.path.join(aqui, "aux_urf.csv"), dtype=str).set_index("urf_cod")["ponto_cod"]
+    d["urf_cod"] = d["urf"].str[:7]
+    novas = sorted(d.loc[~d["urf_cod"].isin(de.index), "urf"].unique())
+    if novas:
+        log(f"  AVISO: URF fora de aux_urf.csv, somadas em 'outros': {novas}")
+    d["ponto_cod"] = d["urf_cod"].map(de).fillna("outros")
+    d = d.merge(UF[["uf", "uf_nome"]], left_on="state", right_on="uf_nome", how="left")
+    if d["uf"].isna().any():
+        raise ValueError(f"UF sem correspondência: {sorted(d.loc[d.uf.isna(), 'state'].unique())}")
+    d = d.rename(columns={"year": "ano", "country": "pais", "headingCode": "grupo_sh4", "metricFOB": "importacao_fob_usd"})
+    d["importacao_t"] = pd.to_numeric(d["metricKG"]) / 1000
+
+    f = d.groupby(["ano", "pais", "ponto_cod", "uf", "grupo_sh4"], as_index=False)[["importacao_t", "importacao_fob_usd"]].sum()
+    salvar(f, "br_anual_fluxos_importacao.csv", [
+        ("ano", "Ano civil", "ano", C), ("pais", "País de origem", "", C),
+        ("ponto_cod", "Porto ou fronteira de entrada (nome e coordenadas em br_anual_importacao_porto.csv)", "", "classificação própria das URF"),
+        ("uf", "UF do produto (destino declarado, não a UF de aplicação)", "", C),
+        ("grupo_sh4", "Posição do Sistema Harmonizado (3101 a 3105)", "", C),
+        ("importacao_t", "Importação, peso líquido", "t de produto", C), ("importacao_fob_usd", "Importação, valor FOB", "US$", C),
+    ], f"{f.ano.min()}-{f.ano.max()}")
+
+    ch, v = ["ano", "ponto_cod"], ["importacao_t", "importacao_fob_usd"]
+    p = pd.concat([d.groupby(ch + ["grupo_sh4"], as_index=False)[v].sum(), d.groupby(ch, as_index=False)[v].sum().assign(grupo_sh4="31")], ignore_index=True)
+    p["participacao_pct"] = (p["importacao_t"] / p.groupby(["ano", "grupo_sh4"])["importacao_t"].transform("sum") * 100).round(3)
+    p = p.merge(pt, on="ponto_cod", how="left")
+    fora = p["ponto_cod"] == "outros"
+    p.loc[fora, "ponto"] = "Aeroportos e alfândegas do interior"
+    p.loc[fora, "tipo"] = "outros"
+    p["arco_norte"] = ((p["tipo"] == "porto") & (p["lat"] > -16)).astype(int)
+    p["grupo"] = p["grupo_sh4"].map(GRUPOS)
+    p["ano_parcial"] = (p["ano"] == ano_parcial).astype(int)
+    p = p.sort_values(["ano", "grupo_sh4", "importacao_t"], ascending=[True, True, False]).rename(columns={"lat": "latitude", "lon": "longitude"})
+    p = p[["ano", "ponto_cod", "ponto", "uf", "tipo", "arco_norte", "latitude", "longitude", "grupo_sh4", "grupo"] + v + ["participacao_pct", "ano_parcial"]]
+    salvar(p, "br_anual_importacao_porto.csv", [
+        ("ano", "Ano civil", "ano", C), ("ponto_cod", "Código do ponto de entrada", "", "classificação própria"),
+        ("ponto", "Porto ou fronteira de entrada: reúne as URF do mesmo lugar (tabela em scripts/aux_urf.csv)", "", "classificação própria das URF"),
+        ("uf", "UF do ponto de entrada", "", "IBGE"), ("tipo", "porto, fronteira ou outros (aeroportos e alfândegas do interior)", "", "classificação própria"),
+        ("arco_norte", "1 para portos ao norte do paralelo 16° S, critério usado pela Conab", "0/1", "classificação própria"),
+        ("latitude", "Latitude aproximada", "graus", "elaboração própria"), ("longitude", "Longitude aproximada", "graus", "elaboração própria"),
+        ("grupo_sh4", "Posição do Sistema Harmonizado (3101 a 3105) ou 31 para o capítulo inteiro", "", C),
+        ("grupo", "Nome do grupo de fertilizantes", "", "classificação própria"),
+        ("importacao_t", "Importação desembaraçada no ponto, peso líquido", "t de produto", C), ("importacao_fob_usd", "Importação, valor FOB", "US$", C),
+        ("participacao_pct", "Parcela do ponto no peso importado do grupo no ano", "%", "cálculo próprio"),
+        ("ano_parcial", f"1 quando o ano não está completo na fonte (hoje: {ano_parcial}, até o mês {ultimo})", "0/1", ""),
+    ], f"{p.ano.min()}-{p.ano.max()}")
 
 
 # ----------------------------------------------------------------- IBGE: IDS, PAM e Censos
 def ids():
-    p = ultima("brutos", "ibge_sidra")
     nut = {"119127": "Total", "119128": "N", "119129": "P2O5", "119130": "K2O"}
-    t = pd.read_csv(os.path.join(p, "ids_770_entregas_nutriente_br_gr_uf.csv"), dtype=str)
+    t = pd.read_csv(ultima("brutos", "ibge_sidra", "ids_770_entregas_nutriente_br_gr_uf.csv"), dtype=str)
     t["v"] = num(t["valor"])
     t["col"] = t["variavel_cod"].map({"2397": "entregas_t", "2398": "kg_ha"})
     w = t.pivot(index=["nivel_cod", "local_cod", "local_nome", "ano_cod", "tipo_de_nutriente_cod"], columns="col", values="v").reset_index()
-    a = pd.read_csv(os.path.join(p, "ids_769_area_entregas_br_gr_uf.csv"), dtype=str)
+    a = pd.read_csv(ultima("brutos", "ibge_sidra", "ids_769_area_entregas_br_gr_uf.csv"), dtype=str)
     a = a[a["variavel_cod"] == "2396"].assign(area_plantada_ha=lambda d: num(d["valor"]))
     w = w.merge(a[["nivel_cod", "local_cod", "ano_cod", "area_plantada_ha"]], on=["nivel_cod", "local_cod", "ano_cod"], how="left")
     # tabela 768: kg/ha do Brasil desde 1992 (antes de 2007 não há a quantidade entregue)
-    k = pd.read_csv(os.path.join(p, "ids_768_kgha_nutriente_brasil.csv"), dtype=str)
+    k = pd.read_csv(ultima("brutos", "ibge_sidra", "ids_768_kgha_nutriente_brasil.csv"), dtype=str)
     k = k[k["ano_cod"].astype(int) < int(w["ano_cod"].min())].assign(kg_ha=lambda d: num(d["valor"]))
     k = k[["nivel_cod", "local_cod", "local_nome", "ano_cod", "tipo_de_nutriente_cod", "kg_ha"]]
     w = pd.concat([k, w], ignore_index=True)
@@ -529,11 +587,10 @@ def ids():
 
 
 def pam():
-    p = ultima("brutos", "ibge_sidra")
     culturas = {"0": "Total", "40124": "Soja", "40122": "Milho", "40106": "Cana-de-açúcar", "40099": "Algodão herbáceo",
                 "40139": "Café", "40102": "Arroz", "40112": "Feijão", "40127": "Trigo", "40151": "Laranja"}
     col = "produto_das_lavouras_temporarias_e_perma_cod"
-    t = pd.read_csv(os.path.join(p, "pam_5457_lavouras_br_uf.csv"), dtype=str)
+    t = pd.read_csv(ultima("brutos", "ibge_sidra", "pam_5457_lavouras_br_uf.csv"), dtype=str)
     t = t[t[col].isin(culturas)].copy()
     t["v"] = num(t["valor"])
     # valor da produção só em reais (1994 em diante); moedas anteriores ficam vazias
@@ -571,11 +628,10 @@ def pam():
 
 
 def censos():
-    p = ultima("brutos", "ibge_sidra")
     saidas = {}
     for nivel in ("br_uf", "municipios"):
         def ler(nome):
-            return pd.read_csv(os.path.join(p, f"{nome}_{nivel}.csv"), dtype=str).assign(v=lambda d: num(d["valor"]))
+            return pd.read_csv(ultima("brutos", "ibge_sidra", f"{nome}_{nivel}.csv"), dtype=str).assign(v=lambda d: num(d["valor"]))
 
         chave = ["nivel_cod", "local_cod", "local_nome"]
 
